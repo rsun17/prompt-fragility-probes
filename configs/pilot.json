@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "model": {
+    "name": "Qwen/Qwen2.5-3B-Instruct",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "dtype": "float16",
+    "device": "cuda",
+    "batch_size": 1,
+    "max_new_tokens": 128,
+    "do_sample": false,
+    "layers": [
+      9,
+      18,
+      27,
+      36
+    ]
+  },
+  "dataset": {
+    "phase": "pilot",
+    "seed": 20261102,
+    "candidates": 100,
+    "max_atoms": 8,
+    "variants_per_family": 4,
+    "split_ratios": [
+      0.6,
+      0.2,
+      0.2
+    ]
+  },
+  "learning": {
+    "alphas": [
+      0.1,
+      1,
+      10,
+      100,
+      1000
+    ],
+    "folds": 3,
+    "seed": 20261101
+  },
+  "audit": {
+    "primary_fraction": 0.2,
+    "fractions": [
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.6,
+      1
+    ],
+    "bootstrap_repetitions": 10000,
+    "bootstrap_seed": 20261130,
+    "random_seeds": [
+      17,
+      43,
+      101,
+      211,
+      509
+    ]
+  },
+  "inference": {
+    "seed": 20261101,
+    "max_runtime_s": null
+  },
+  "budget": {
+    "pilot_usd": 15,
+    "main_usd": 65,
+    "reserve_usd": 20,
+    "total_usd": 100,
+    "headroom": 1.25
+  }
+}

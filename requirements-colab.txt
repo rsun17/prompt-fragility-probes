@@ -1,0 +1,9 @@
+# Target environment; preserve a full pip freeze and GPU fingerprint in each run.
+numpy==2.2.6
+scipy==1.15.3
+scikit-learn==1.6.1
+matplotlib==3.10.3
+torch==2.6.0
+transformers==4.57.6
+accelerate==1.6.0
+pytest==8.4.2
