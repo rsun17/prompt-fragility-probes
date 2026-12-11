@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-11",
+  "kind": "Software and saved-data reproduction check",
+  "pytest_passed": 188,
+  "saved_replay": {
+    "passed": true,
+    "input_files_verified": 195,
+    "raw_answers_verified": 5152,
+    "feature_files_verified": 160,
+    "independent_truth_table_checks": 1560,
+    "independent_structures": 120,
+    "splits": {
+      "train": 60,
+      "validation": 24,
+      "test": 36
+    },
+    "historical_feature_failures_resolved": 1,
+    "original_H1_preserved": true,
+    "H1_mse_gain": -0.0026308532273224554,
+    "H1_interval_95": [
+      -0.007600433732456915,
+      0.002455809830852008
+    ],
+    "model_calls": 0,
+    "predictor_refits": 0,
+    "elapsed_s": 2.05262729199967,
+    "input_files_unchanged": true
+  },
+  "saved_feature_refit": {
+    "passed": true,
+    "model_calls": 0,
+    "saved_data_only": true,
+    "main_and_H2_selections_match": true,
+    "all_frozen_predictions_match_atol": 1e-10,
+    "test_outcomes_used_for_fitting": false,
+    "elapsed_s": 9.46861324999918,
+    "input_files_verified_after": 195
+  },
+  "relocated_reproduction_passed": true,
+  "original_workspace_python_access_blocked": true,
+  "network_python_access_blocked": true,
+  "new_scientific_responses": 0,
+  "new_human_review_attestation": false,
+  "numerical_results_replaced": false
+}

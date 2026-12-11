@@ -1,0 +1,98 @@
+{
+  "amendment": "diagnostic-noise-reference-2026-11-22",
+  "budget": {
+    "analysis_reserve_s": 14400,
+    "collection_headroom": 1.25,
+    "default_session_s": 3600,
+    "hard_cap_s": 234000,
+    "new_answer_margin_s": 180,
+    "planning_target_s": 216000,
+    "stability_reserve_s": 3600,
+    "watchdog_margin_s": 30
+  },
+  "config_hash": "f7d26fd189ee7ada5c5eeb640ea2e6cc3724cc6c432587fda8c9f094b401c03c",
+  "dataset": {
+    "candidates": 120,
+    "max_atoms": 8,
+    "phase": "main",
+    "response_format": "explanation",
+    "seed": 2026112203,
+    "source_correct_filter": false,
+    "split_ratios": [
+      0.5,
+      0.2,
+      0.3
+    ],
+    "variants_per_family": 4
+  },
+  "evaluation": {
+    "bootstrap_repetitions": 10000,
+    "bootstrap_seed": 2026112205,
+    "extra_feature_answers_per_stability_group": 2,
+    "h2_role": "exploratory",
+    "primary": "paired_absolute_mse_improvement",
+    "stability_groups": 20,
+    "stability_selection_seed": 2026112206
+  },
+  "inference": {
+    "answer_readout": "normalized_answer_v1",
+    "deterministic_algorithms": false
+  },
+  "learning": {
+    "alphas": [
+      0.1,
+      1,
+      10,
+      100,
+      1000
+    ],
+    "folds": 3,
+    "text_max_features": [
+      128,
+      512,
+      2048,
+      4096
+    ],
+    "tree_depths": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "measurement": {
+    "answers_per_variant_per_block": 1,
+    "blocks": [
+      "A",
+      "B"
+    ],
+    "design": "balanced-four-v1",
+    "feature_responses_per_question": 1,
+    "noise_ratio_reference": 0.5,
+    "noise_ratio_role": "diagnostic_only",
+    "original_answers_per_block": 4,
+    "seed": 2026112204
+  },
+  "model": {
+    "batch_size": 1,
+    "device": "mps",
+    "do_sample": true,
+    "dtype": "float16",
+    "layers": [
+      9,
+      18,
+      27,
+      36
+    ],
+    "max_new_tokens": 1024,
+    "name": "Qwen/Qwen2.5-3B-Instruct",
+    "num_beams": 1,
+    "repetition_penalty": 1.0,
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "temperature": 0.7,
+    "top_k": 0,
+    "top_p": 1.0
+  },
+  "schema_version": 3,
+  "workflow": "signed-main-balanced-v1"
+}

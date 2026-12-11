@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this code or data, cite this software record."
+title: "Beyond Confidence: Single-Response Probes for Prompt Fragility"
+type: software
+authors:
+  - family-names: Sun
+    given-names: Ruihan
+repository-code: "https://github.com/rsun17/prompt-fragility-probes"
+version: "0.2.0"

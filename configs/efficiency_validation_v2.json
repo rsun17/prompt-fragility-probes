@@ -1,0 +1,15 @@
+{
+  "workflow": "signed-degradation-engineering-validation-v2",
+  "reference_run": "runs/stochastic_pilot_2026-11-21",
+  "reference_package_hash": "1c47e03b9f5c2da0441c1e99d78b07629b87a92d5b8ea5dc31da4de372aa8dcb",
+  "planning_target_s": 216000,
+  "hard_cap_s": 234000,
+  "validation_scope_cap_s": 5400,
+  "max_answers": 36,
+  "first_stage_answers": 4,
+  "watchdog_margin_s": 30,
+  "new_answer_margin_s": 180,
+  "main_authorized": false,
+  "calibration_authorized": false,
+  "uploads_authorized": false
+}

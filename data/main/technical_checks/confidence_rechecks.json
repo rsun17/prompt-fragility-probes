@@ -1,0 +1,67 @@
+{
+  "main_365681d15fdd6f12356637661ab3d587": {
+    "incremental_replays": [
+      {
+        "absolute_difference": 0.0,
+        "answer_logprob": -0.18090617656707764,
+        "first": 235,
+        "label_logits": [
+          31.625,
+          33.5625
+        ],
+        "last": 235,
+        "new_sampled_answers": 0,
+        "record_id": "main_365681d15fdd6f12356637661ab3d587",
+        "replay_s": 12.802199041994754,
+        "stored_answer_logprob": -0.18090617656707764,
+        "stored_yes_probability": 0.12592275171421674,
+        "yes_probability": 0.12592275171421674
+      },
+      {
+        "absolute_difference": 0.0,
+        "answer_logprob": -0.18090617656707764,
+        "first": 235,
+        "label_logits": [
+          31.625,
+          33.5625
+        ],
+        "last": 235,
+        "new_sampled_answers": 0,
+        "record_id": "main_365681d15fdd6f12356637661ab3d587",
+        "replay_s": 12.041505834000418,
+        "stored_answer_logprob": -0.18090617656707764,
+        "stored_yes_probability": 0.12592275171421674,
+        "yes_probability": 0.12592275171421674
+      }
+    ],
+    "original_row_hash": "af8b6d4c0609b4dbc9c692eba1119e5f9fc7cbab106bfb27efa8ed7b09db5a82",
+    "original_technical_check": {
+      "alignment_ok": true,
+      "answer": "NO",
+      "atol": 0.001,
+      "confidence_ok": false,
+      "features_ok": true,
+      "max_abs_feature_differences": {
+        "answer_18": 0.0,
+        "answer_27": 0.0,
+        "answer_36": 0.0,
+        "answer_9": 0.0,
+        "prompt_18": 0.0,
+        "prompt_27": 0.0,
+        "prompt_36": 0.0,
+        "prompt_9": 0.0
+      },
+      "record_id": "main_365681d15fdd6f12356637661ab3d587",
+      "reference_label_logits": [
+        31.59375,
+        33.5625
+      ],
+      "reference_yes_probability": 0.1225232183933258,
+      "rtol": 0.001,
+      "status": "failed",
+      "yes_probability_abs_difference": 0.003399533320890935
+    },
+    "production_verifier_check": "REAL_VERIFIER_CHECK.json",
+    "scope": "Append-only engineering recheck; original saved status remains unchanged."
+  }
+}

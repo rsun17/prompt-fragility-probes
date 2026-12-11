@@ -1,51 +1,54 @@
-# Research protocol v0.1 — awaiting pilot freeze
+# Final signed-degradation protocol
 
-Owner and sole author: Ruihan Sun. Internal delivery: 2026-11-30. Effort: at least 20 hours/week. GPU spending ceiling: USD 100 (pilot 15, main 65, reserve 20). First environment: existing Colab free GPU quota. No paid fallback is authorized.
+## Question and chronology
 
-## Revision from the original proposal
+H1 retains the original proposal's core question: does hidden-state information from one independently sampled original response improve prediction of signed mean accuracy degradation beyond a strong validation-selected baseline?
 
-The original proposal studies signed degradation under repeated stochastic decoding. The accepted revision asks whether a single original answer helps allocate a limited budget for discovering failures under equivalent prompts. It retains the frozen model, hidden-state probes, and reorder/rename/template families, but uses greedy decoding and a binary fixed-panel event. Repeated identical-original consistency and random-decoding A/B sampling are removed. This is a substantive research revision, not an empirical finding. Original PDFs and TeX remain untouched outside this repository.
+Early greedy formatting pilots and a failure-discovery redesign were superseded before this main experiment. Pilot structures are excluded from the main panel. On November 22, before the main data collection, the 0.5 estimated noise-ratio threshold was changed from a gate to a reported diagnostic. The fixed balanced panel and H1 remained intact. A post-results Supplement A refined measurements on existing test structures; it did not redefine the original main result. H2 and subsequent saved-data diagnoses are exploratory.
 
-## Estimand and population
+## Units and labels
 
-The population is source-correct, satisfiable Boolean entailment problems with at most eight atoms. YES means every satisfying assignment entails the query; NO includes both contradicted and undetermined queries. Controlled English uses explicit scope and inclusive OR. The generator balances gold labels within each prescreening split as closely as possible, mixing NO subtypes. Label balance after correctness screening is not forced. All statements concern this generated distribution.
+- 120 unique structures, split 60 training / 24 validation / 36 test before model responses.
+- Satisfiable Boolean entailment, at most eight atoms, balanced YES/NO labels and chain/general-Boolean generation modes.
+- One original feature response per structure; its correctness does not determine inclusion.
+- Two measurement blocks, A and B. Each block contains four independent original responses plus one response to each of four variants in each of three rewrite families: reorder, rename, template.
+- 32 measurements plus one feature response per structure: 3,960 main responses.
+- The feature response is excluded from accuracy-label measurement.
+- For family f, delta_f = measured original accuracy minus measured family-f accuracy. H1 predicts the mean of the three delta_f values. Accuracy improvements produce negative values and are retained.
+- Family-level effects and the largest estimated family decline are diagnostic summaries. Opposing directions may cancel in the signed mean; noisy family maxima are not population worst-case guarantees.
 
-Generator `boolean_mixture_v2` fixes an approximately 50/50 mixture of implication chains and general satisfiable Boolean constraints within each logical-status stratum. Queries remain literals; original premise order is shuffled. This replaces the initial implementation whose complex expressions were only distractors. A literal-forward-chaining diagnostic is reported by `validate_manifest`; it is not used to reject samples or tune an accuracy target. The pilot has 50 cases of each mode. Interpretation must account for both modes rather than claiming unrestricted Boolean reasoning.
+Logical equivalence is checked by the production solver and a separately implemented exhaustive truth-table checker. The exported checker receives only ASTs and record IDs. Human semantic-review records are not included.
 
-One source per structural group; one of train/validation/test is assigned before model calls. The structural fingerprint is invariant to alpha-renaming, premise ordering and commutative operand ordering. A graph-color fingerprint can reject nonisomorphic collisions conservatively; it is not a complete characterization of semantic or task-family similarity. This limitation must be reported. Pilot uses a distinct split and seed; main generation excludes every pilot fingerprint.
+## Model and answer handling
 
-The v2 group key additionally ignores outer query polarity to keep complementary-query siblings together. Exact AST hashes are retained separately. Associative equivalences and arbitrary logically equivalent formulas are not exhaustively canonicalized. Name substitutions use four fixed disjoint pools, so tokenizer effects belong in the error analysis.
+The exact model revision and generation settings are in `data/main/config.json`. The final sampling policy is temperature 0.7, top-p 1, top-k 0, repetition penalty 1, one beam, FP16, batch one, maximum 1,024 tokens. MPS uses eager attention. No quantization or outcome-dependent stopping is applied.
 
-Model: Qwen/Qwen2.5-3B-Instruct at `aa8e72537993ba99e69dfaafa59ed015b17504d1`; matching tokenizer; FP16; CUDA eager attention; greedy generation; batch size 1; at most 128 output tokens. Log software/hardware and effective generation parameters. Required final format: `Answer: YES` or `Answer: NO`. Semantic errors, missing/ambiguous labels and truncation are recorded separately. The primary failure event includes all errors; report their breakdown before interpreting utility.
+The original explanation prompt requests a final YES/NO answer. `normalized_answer_v1` applies the fixed, conservative normalization rules in `src/prompt_fragility/answer_readout.py`; `strict_final_v1` is the sensitivity reading. Ambiguous, missing, and truncated answers count as incorrect. Normalization is not semantic grading and never rescues a truncated response.
 
-Each family has four distinct nonoriginal variants. The manifest fixes interleaved family order: reorder-1, rename-1, template-1, ..., template-4. Each group contributes at most one discovery. Stop that group at its first observed failure.
+Prompt and answer representations are saved for layers 9, 18, 27, and 36. Valid answers use the frozen label-token alignment; unreadable responses use the specified last-token fallback, with missing confidence recorded explicitly. All feature, parser, and confidence checks are technical measurements, not human attestations.
 
-## H1 and models
+## Fitting and selection
 
-`Y_any12 = 1` if at least one of the twelve variants fails. H1 compares B0+h to the strongest validation-selected baseline policy at 20% of the complete eligible test-panel runtime. Baselines include random group order, random breadth-first testing, margin, entropy, observable difficulty/length, answer text, prompt-token states, and a correctness probe trained only on training originals (including their incorrect cases).
+Only training/validation measurement targets enter fitting. All transforms and vocabularies are fitted on the corresponding training rows. Gold and correctness fields are removed from validation/test feature views; the correctness-probe baseline uses training original-response correctness only.
 
-Select predictive B0 on validation, generate grouped out-of-fold B0 residuals on training, and fit hidden-state ridge correction. Layers: 9/18/27/36. Ridge grid: 0.1/1/10/100/1000. Correctness-probe predictions used in fitting must themselves be cross-fitted within the appropriate outer training fold. Vocabulary, imputation, scaling and hyperparameters must not use test outcomes.
+Baseline candidates include a training mean, observable-feature ridge and trees, original-answer TF-IDF ridge, prompt-representation ridge, and a training-only correctness probe. The candidate grids are fixed in the config: ridge alpha {0.1,1,10,100,1000}, text vocabulary limits {128,512,2048,4096}, tree depths {1,2,3,4}, and three grouped folds. Observable features include the available confidence, length, and visible difficulty signals. Raw margin/entropy scores are not treated as calibrated predictions of signed degradation.
 
-An additional two-paid-peek comparator is a declared adaptation of confidence-based prompt screening, not an exact MuCS reproduction. It uses the first two scheduled variants, immediately credits a discovered failure and stops that group, otherwise ranks remaining groups by uncertainty in the mean normalized YES probability. Both calls are charged, and already queried items are not repeated. It enters H1 only and is reported separately from the original-only baseline selection.
+The lowest validation MSE selects B0. Training residuals come from grouped out-of-fold B0 predictions. A standardized answer-state ridge correction is selected on validation from the fixed layers/alpha grid, giving B0+h. No test outcomes are used to choose this model. The final H1 baseline is answer-text ridge (alpha 100, vocabulary limit 128); the correction uses layer 36 and alpha 1000.
 
-## H2
+For H2, each family is held out in turn; training targets average the other two families. Evaluation uses the held-out family's signed change. All H2 intervals use synchronized structure resampling, and all H2 conclusions are exploratory. One training-target permutation is a diagnostic control, not a calibrated permutation p-value.
 
-For each held-out family, independently repeat training and validation using the other two families. Training includes two family-specific rows per group; each label is any failure among four variants. All fold splits remain grouped by structure. Validation averages two separate four-variant family audit episodes, including screening cost in each. Evaluate the held-out four-variant episode on held-out structures. No H1-selected layer or held-out-family outcome is reused for H2 tuning.
+## Evaluation and stability
 
-## Cost and uncertainty
+H1 reports mean squared error and baseline MSE minus augmented MSE, with 10,000 paired group-bootstrap replicates (seed 2026112205). Positive gains favor hidden states. The interval conditions on the fitted predictors, observed measurement procedure, and test structures; it does not incorporate variation from refitting all models or sampling all possible rewrites.
 
-Reference panel time sums measured generation plus common per-query processing, excluding prompt/answer representation replay. Original screening is a common sunk prerequisite and is separately reported for all screened candidates. Selected prompt/answer feature replay, prediction and sorting are deducted from the incremental audit budget. Collecting all candidate features is research overhead; policy replay charges only each policy's inputs. Report startup, warmup, complete source scan, training, feature capture and exhaustive panel collection, with hardware and batch size. Do not call simulated savings actual money saved.
+After predictions were fixed, 20 prespecified test structures received two additional original feature responses: 40 responses total. Prediction ranges and ranking/averaging diagnostics assess single-response instability. Stability is reported and is not an extra H1 admission gate.
 
-If a query ends after the budget boundary, its attempt is charged but its result earns no discovery at that budget. No later query is started. Random policies use the fixed seed list in configuration. Primary interval: 10,000 paired structure-group bootstrap replicates with policy ordering and budget replay recomputed. Fit models and panels remain fixed; this is not uncertainty over retraining, stochastic decoding or arbitrary future paraphrases. All three H2 comparisons share resampling indices for their secondary average. No claim of three independent replications or unadjusted family-wide significance.
+Supplement A adds two balanced blocks, C and D, on the same 36 test structures: 1,152 responses. Main predictions remain fixed. Old-only, new-only, and pooled targets are evaluated with shared bootstrap indices, under both answer parsers. This is post-results measurement refinement, not independent confirmation on new structures.
 
-## Pilot and stopping
+Three-response averaging uses the same 20 stability structures and fixed per-response predictions. Current-response correctness and failure-source decomposition were specified after the main result and use separate exploratory training/validation-selected readouts. More favorable diagnostic comparisons must not be presented as support for the original H1.
 
-Pilot: 100 independent candidate groups, all excluded from main. Measure source pass rate, any-failure prevalence, error types, actual wall time and feature cost. Do not choose difficulty based on whether probes win. Main target is the largest of 400/600/800 that fits `1.25 * estimated_main_cost <= 65`, with at most 2N candidates and split quotas 60/20/20. Free Colab runtime availability is a separate feasibility constraint; zero hourly billing does not guarantee completion. If a split quota cannot be met within its candidate allotment, stop and report infeasibility rather than silently overscreening.
+## Execution and accounting
 
-Required before main: user-authored independent checker agrees; human template review complete; parsing/token alignment verified; deterministic GPU repeat/resume check passes; pilot has analyzable source-correct groups and both positive/negative failure events; cost and protocol reviewed. No test-driven optional stopping, added samples for significance, or repeated difficulty tuning against the test set. If the minimum design is unaffordable or labels are uninformative, deliver a measurement/feasibility-boundary study.
+Historical measurement collection used two independent label workers; internal-feature extraction ran alone. Each worker retained batch size one. Per-record seeds, an ordered durable writer, and recovery checks prevented duplicated scientific observations. Cache cleanup checked that CPU/MPS random-generator states were unchanged.
 
-## Reporting gates
-
-Target paper: 9 pages of NeurIPS-style body (course range 8–10) plus references. Poster: default 48 × 36 inches landscape pending course dimensions. Course final date is not verified; November 30 is internal. Publication potential depends on meaningful gains beyond strong baselines and full costs; no causal or general reliability claim. Second model or external task follows course completion only if warranted.
-
-Real result interpretation, user validation, paper stage approval, citation/data integrity review, peer review, revision, re-review and final integrity check remain required. Engineering fixtures do not fulfill any empirical gate.
+The final collected records, seeds, feature arrays, and runtime observations are retained verbatim where possible. Derived public technical metadata removes local executable paths and operational notes. The 60-hour plan and 65-hour ceiling include the migrated study ledger; the exact numerical scope is documented in `data/system/budget_sessions.json`.

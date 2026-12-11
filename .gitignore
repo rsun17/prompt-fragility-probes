@@ -24,3 +24,19 @@ private_validation/
 *.bbl
 *.blg
 *.synctex.gz
+
+# Local authoring, reproduction outputs and operational state
+/recording/
+/outputs/
+/.local_state/
+/*.pdf
+/*.ppt
+/*.pptx
+/*.key
+/*.mp4
+/*.mov
+/*.zip
+**/AUTHORIZATION*.json
+**/*APPROVAL*.md
+**/*human_review*
+**/*.pkl

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "prompt-fragility-probes"
-version = "0.1.0"
-description = "Reproducible single-response screening for budgeted metamorphic LLM audits"
+version = "0.2.0"
+description = "Single-response probes for signed degradation under equivalent prompt changes"
 requires-python = ">=3.11"
 authors = [{name = "Ruihan Sun"}]
 dependencies = ["numpy>=2.0,<3", "scipy>=1.14,<2", "scikit-learn>=1.6,<2", "matplotlib>=3.9,<4"]

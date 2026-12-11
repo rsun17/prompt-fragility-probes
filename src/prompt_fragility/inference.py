@@ -16,11 +16,14 @@ from pathlib import Path
 import platform
 import re
 import sys
+import subprocess
 import tempfile
 import time
 from typing import Any
 
 import numpy as np
+
+from .answer_readout import STRICT, NORMALIZED, POLICIES, parse_normalized
 
 
 FAMILIES = ("reorder", "rename", "template")
@@ -103,7 +106,46 @@ def _score(parsed: dict[str, Any], gold: str) -> tuple[bool, str | None]:
     return correct, None if correct else "semantic"
 
 
-def _environment(backend: str) -> dict[str, Any]:
+def readout_policy(config: dict) -> str:
+    policy = config.get("inference", {}).get("answer_readout", STRICT)
+    if policy not in POLICIES:
+        raise ValueError(f"Unknown answer readout: {policy}")
+    return policy
+
+
+def parse_with_policy(response: str, *, truncated: bool = False, policy: str = STRICT) -> dict:
+    if policy == STRICT:
+        return parse_answer(response, truncated=truncated)
+    if policy == NORMALIZED:
+        return parse_normalized(response, truncated=truncated)
+    raise ValueError(f"Unknown answer readout: {policy}")
+
+
+def dual_readouts(response: str, truncated: bool, gold: str) -> dict:
+    result = {}
+    for policy in POLICIES:
+        parsed = parse_with_policy(response, truncated=truncated, policy=policy)
+        correct, error = _score(parsed, gold)
+        result[policy] = {"answer": parsed["answer"], "correct": correct,
+                          "error_type": error,
+                          "span": list(parsed["span"]) if parsed["span"] is not None else None}
+    return result
+
+
+def _require_device(torch, device: str) -> None:
+    if device in ("cuda", "cuda:0"):
+        if not torch.cuda.is_available():
+            raise RuntimeError("Requested CUDA device is unavailable")
+    elif device == "mps":
+        if not torch.backends.mps.is_available():
+            raise RuntimeError("Requested MPS device is unavailable")
+        if os.environ.get("PYTORCH_ENABLE_MPS_FALLBACK") == "1":
+            raise RuntimeError("Scientific MPS timing forbids silent CPU fallback")
+    else:
+        raise ValueError("Scientific inference requires a single CUDA or MPS device")
+
+
+def _environment(backend: str, device: str = "cuda") -> dict[str, Any]:
     packages = ["numpy"] + (["torch", "transformers", "safetensors"] if backend == "hf" else [])
     versions = {}
     for name in packages:
@@ -116,10 +158,19 @@ def _environment(backend: str) -> dict[str, Any]:
                             "packages": versions}
     if backend == "hf":
         import torch
-        if not torch.cuda.is_available():
-            raise RuntimeError("Scientific inference requires CUDA; CPU/MPS are not production backends.")
-        props = torch.cuda.get_device_properties(torch.cuda.current_device())
-        info["cuda"] = {"torch_cuda": torch.version.cuda, "cudnn": torch.backends.cudnn.version(),
+        _require_device(torch, device)
+        info["device"] = device
+        if device == "mps":
+            info["mps"] = {
+                "hardware": subprocess.check_output(
+                    ["sysctl", "-n", "machdep.cpu.brand_string", "hw.memsize", "hw.ncpu"], text=True).splitlines(),
+                "deterministic_algorithms": torch.are_deterministic_algorithms_enabled(),
+                "environment": {key: os.environ.get(key) for key in (
+                    "PYTORCH_ENABLE_MPS_FALLBACK", "PYTORCH_MPS_FAST_MATH", "PYTORCH_MPS_PREFER_METAL",
+                    "PYTORCH_MPS_HIGH_WATERMARK_RATIO", "PYTORCH_MPS_LOW_WATERMARK_RATIO")}}
+        else:
+            props = torch.cuda.get_device_properties(torch.cuda.current_device())
+            info["cuda"] = {"torch_cuda": torch.version.cuda, "cudnn": torch.backends.cudnn.version(),
                         "device_name": props.name, "total_memory": props.total_memory,
                         "capability": list(torch.cuda.get_device_capability()),
                         "uuid": str(getattr(props, "uuid", "unavailable")),
@@ -130,6 +181,7 @@ def _environment(backend: str) -> dict[str, Any]:
 
 
 def _validate_inputs(config: dict, records: list[dict], backend: str) -> tuple[list[dict], dict[str, list[dict]]]:
+    readout_policy(config)
     if backend not in ("hf", "fixture"):
         raise ValueError("backend must be 'hf' or 'fixture'")
     if not config.get("config_hash") or not config.get("run_id"):
@@ -158,8 +210,8 @@ def _validate_inputs(config: dict, records: list[dict], backend: str) -> tuple[l
             raise ValueError("HF inference requires an exact 40-character commit revision")
         if model.get("dtype") not in ("float16", "bfloat16", "float32"):
             raise ValueError("Unsupported model dtype")
-        if model.get("device") not in ("cuda", "cuda:0"):
-            raise ValueError("Scientific inference requires a single CUDA device")
+        if model.get("device") not in ("cuda", "cuda:0", "mps"):
+            raise ValueError("Scientific inference requires a single CUDA or MPS device")
     by_source: dict[str, list[dict]] = {}
     ids: set[str] = set()
     for record in records:
@@ -273,7 +325,11 @@ def _validate_saved(rows: list[dict], config: dict, records: list[dict], output:
             raise ValueError("Saved prompt text differs from manifest")
         if not isinstance(row.get("response"), str) or type(row.get("truncated")) is not bool:
             raise ValueError("Invalid saved response/termination metadata")
-        parsed = parse_answer(row["response"], truncated=row["truncated"])
+        parsed = parse_with_policy(row["response"], truncated=row["truncated"], policy=readout_policy(config))
+        if readout_policy(config) == NORMALIZED:
+            if row.get("answer_readout") != NORMALIZED or row.get("readouts") != dual_readouts(
+                    row["response"], row["truncated"], record["gold"]):
+                raise ValueError("Saved dual readouts differ from the declared rules")
         correct, error_type = _score(parsed, record["gold"])
         if row.get("answer") != parsed["answer"] or row.get("correct") is not correct or row.get("error_type") != error_type:
             raise ValueError(f"Saved answer/correctness flag fails replay for {rid}")
@@ -347,6 +403,7 @@ class _FixtureBackend:
 
     def __init__(self, config: dict):
         self.layers = config["model"]["layers"]
+        self.answer_readout = readout_policy(config)
         self.fingerprint = {"implementation": "synthetic-fixture-v1", "hidden_size": self.hidden_size,
                             "timing_kind": "synthetic_not_measured"}
 
@@ -363,7 +420,7 @@ class _FixtureBackend:
         response = "Synthetic fixture explanation.\nAnswer: " + answer
         if wrong and variant_seed % 17 == 0:
             response = "Synthetic fixture missing answer."
-        parsed = parse_answer(response)
+        parsed = parse_with_policy(response, policy=self.answer_readout)
         input_tokens, output_tokens = len(record["prompt"].split()) + 8, len(response.split()) + 1
         obs = _base_observables(record, parsed, input_tokens, output_tokens)
         if parsed["answer"] is not None:
@@ -399,8 +456,11 @@ class _HFBackend:
         self.layers = model_config["layers"]
         self.max_new_tokens = model_config["max_new_tokens"]
         self.device = _test_device or model_config["device"]
-        if _test_device is None and (not torch.cuda.is_available() or not self.device.startswith("cuda")):
-            raise RuntimeError("Production inference requires CUDA")
+        if _test_device is None:
+            _require_device(torch, self.device)
+        self.model_spec = dict(model_config)
+        self.answer_readout = readout_policy(config)
+        self.is_warm = False
         if (_model is None) != (_tokenizer is None):
             raise ValueError("Tests must inject both model and tokenizer")
         if _model is None:
@@ -424,7 +484,7 @@ class _HFBackend:
             raise ValueError("Requested hidden-state layer exceeds model depth")
         tokenizer_state = (self.tokenizer.backend_tokenizer.to_str() if hasattr(self.tokenizer, "backend_tokenizer")
                            else self.tokenizer.get_vocab())
-        self.fingerprint = {"implementation": "hf-serial-v1", "hidden_size": self.hidden_size,
+        self.fingerprint = {"implementation": "hf-serial-v2", "hidden_size": self.hidden_size,
                             "model_config_hash": _digest(self.model.config.to_dict()),
                             "generation_config_hash": _digest(self.model.generation_config.to_dict()),
                             "tokenizer_hash": _digest(tokenizer_state),
@@ -435,6 +495,8 @@ class _HFBackend:
     def _sync(self) -> None:
         if self.device.startswith("cuda"):
             self.torch.cuda.synchronize(self.device)
+        elif self.device == "mps":
+            self.torch.mps.synchronize()
 
     def _timed(self, fn):
         self._sync()
@@ -465,6 +527,7 @@ class _HFBackend:
         with self.torch.inference_mode():
             inputs = self._inputs("Reply with YES.")
             _, self.warmup_s = self._timed(lambda: self._generate(inputs, 2))
+        self.is_warm = True
 
     def _decode(self, ids: list[int]) -> str:
         return self.tokenizer.decode(ids, skip_special_tokens=True, clean_up_tokenization_spaces=False)
@@ -503,23 +566,26 @@ class _HFBackend:
         return {f"{kind}_{layer}": output.hidden_states[layer][0, position].float().cpu().numpy().copy()
                 for layer in self.layers}
 
-    def infer(self, record: dict, capture_features: bool) -> dict:
+    def infer(self, record: dict, capture_features: bool, *, max_new_tokens: int | None = None) -> dict:
         # Only prompt and observable metadata are read here. Gold is scored by
         # run_inference after generation and feature extraction have completed.
         torch = self.torch
+        token_limit = self.max_new_tokens if max_new_tokens is None else max_new_tokens
+        if type(token_limit) is not int or token_limit < 1:
+            raise ValueError("max_new_tokens must be a positive integer")
         total_start = time.perf_counter()
         with torch.inference_mode():
             inputs = self._inputs(record["prompt"])
             input_len = int(inputs["input_ids"].shape[1])
-            generated, elapsed = self._timed(lambda: self._generate(inputs, self.max_new_tokens))
+            generated, elapsed = self._timed(lambda: self._generate(inputs, token_limit))
             ids = generated.sequences[0, input_len:].tolist()
             eos = getattr(self.model.generation_config, "eos_token_id", None)
             if eos is None:
                 eos = self.tokenizer.eos_token_id
             eos_set = set(eos if isinstance(eos, (list, tuple)) else [eos])
-            truncated = len(ids) >= self.max_new_tokens and (not ids or ids[-1] not in eos_set)
+            truncated = len(ids) >= token_limit and (not ids or ids[-1] not in eos_set)
             response = self._decode(ids)
-            parsed = parse_answer(response, truncated=truncated)
+            parsed = parse_with_policy(response, truncated=truncated, policy=self.answer_readout)
             alignment = self._alignment(ids, response, parsed["span"])
             obs = _base_observables(record, parsed, input_len, len(ids))
             costs = {"prompt_s": 0., "answer_s": 0., "confidence_s": 0., "overhead_s": 0.}
@@ -605,7 +671,8 @@ def validate_saved_responses(config, records, directory) -> list[dict]:
     return rows
 
 
-def run_inference(config, records, output_dir, *, backend="hf", max_records=None) -> dict:
+def run_inference(config, records, output_dir, *, backend="hf", max_records=None,
+                  originals_only=False, _shared_engine=None) -> dict:
     """Checkpoint each record; inference.max_runtime_s caps this invocation.
 
     The wall-clock cap includes loading, warmup, and features. A running model
@@ -627,7 +694,7 @@ def run_inference(config, records, output_dir, *, backend="hf", max_records=None
     quotas = _quotas(config)
     output = Path(output_dir)
     response_path, runtime_path = output / "responses.jsonl", output / "runtime.json"
-    environment = _environment(backend)
+    environment = _environment(backend, config["model"].get("device", "cuda"))
     identity = {"schema_version": SCHEMA_VERSION, "run_id": config["run_id"],
                 "config_hash": config["config_hash"], "config_digest": _digest(config),
                 "manifest_hash": _digest(records), "manifest_records": len(records),
@@ -635,6 +702,9 @@ def run_inference(config, records, output_dir, *, backend="hf", max_records=None
                 "synthetic": backend == "fixture", "environment": environment,
                 "environment_hash": _digest(environment),
                 "inference_code_hash": _file_digest(Path(__file__))}
+    identity["collection_scope"] = "originals_only" if originals_only else "full_panels"
+    if readout_policy(config) == NORMALIZED:
+        identity["answer_readout_code_hash"] = _file_digest(Path(__file__).with_name("answer_readout.py"))
     previous = None
     if runtime_path.exists():
         previous = json.loads(runtime_path.read_text())
@@ -642,7 +712,18 @@ def run_inference(config, records, output_dir, *, backend="hf", max_records=None
             raise ValueError("Resume refused: config/manifest/model/environment is incompatible")
     elif response_path.exists() or (output / "features").exists():
         raise ValueError("Existing inference artifacts have no compatible runtime manifest")
-    engine = _FixtureBackend(config) if backend == "fixture" else _HFBackend(config)
+    if _shared_engine is not None:
+        if backend != "hf" or not isinstance(_shared_engine, _HFBackend):
+            raise ValueError("Shared engines must be real HF backends")
+        expected_model = {k: v for k, v in config["model"].items() if k != "max_new_tokens"}
+        loaded_model = {k: v for k, v in _shared_engine.model_spec.items() if k != "max_new_tokens"}
+        if loaded_model != expected_model:
+            raise ValueError("Shared model differs from requested configuration")
+        if _shared_engine.answer_readout != readout_policy(config):
+            raise ValueError("Shared model answer readout differs from requested configuration")
+        engine = _shared_engine
+    else:
+        engine = _FixtureBackend(config) if backend == "fixture" else _HFBackend(config)
     if previous is not None and previous.get("backend_fingerprint") != engine.fingerprint:
         raise ValueError("Resume refused: model/tokenizer/backend fingerprint changed")
     runtime = previous or {**identity, "backend_fingerprint": engine.fingerprint, "sessions": []}
@@ -680,27 +761,33 @@ def run_inference(config, records, output_dir, *, backend="hf", max_records=None
             stop_reason = "max_runtime_s"
             return False
         if not warmed:
-            if backend == "hf":
+            warmup_s = 0.
+            if backend == "hf" and not engine.is_warm:
                 engine.warmup()
+                warmup_s = engine.warmup_s
             runtime["sessions"].append({"started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                                        "warmup_s": engine.warmup_s, "resumed_after": len(done),
-                                        "startup_s": startup_before_loop_s + engine.warmup_s})
-            runtime["startup_s"] = runtime.get("startup_s", 0.) + startup_before_loop_s + engine.warmup_s
+                                        "warmup_s": warmup_s, "resumed_after": len(done),
+                                        "startup_s": startup_before_loop_s + warmup_s})
+            runtime["startup_s"] = runtime.get("startup_s", 0.) + startup_before_loop_s + warmup_s
             _atomic_json(runtime_path, runtime)
             warmed = True
             if runtime_cap is not None and time.perf_counter() - invocation_start >= runtime_cap:
                 stop_reason = "max_runtime_s"
                 return False
         capture = record["family"] == "original"
-        result = engine.infer(record, capture_features=capture)
+        result = (engine.infer(record, capture_features=capture, max_new_tokens=config["model"]["max_new_tokens"])
+                  if backend == "hf" else engine.infer(record, capture_features=capture))
         features = result.pop("features")
-        parsed = parse_answer(result["response"], truncated=result["truncated"])
+        parsed = parse_with_policy(result["response"], truncated=result["truncated"], policy=readout_policy(config))
         correct, error_type = _score(parsed, record["gold"])
         row = {key: record[key] for key in IDENTITY}
         row.update(result, gold=record["gold"], prompt=record["prompt"], prompt_hash=_digest(record["prompt"]),
                    answer=parsed["answer"], correct=correct, error_type=error_type,
                    config_hash=config["config_hash"], backend=backend, synthetic=backend == "fixture",
                    feature_path=None)
+        if readout_policy(config) == NORMALIZED:
+            row["answer_readout"] = NORMALIZED
+            row["readouts"] = dual_readouts(result["response"], result["truncated"], record["gold"])
         if capture:
             row["selected_for_panel"] = correct
             expected_keys = {f"{kind}_{layer}" for kind in ("prompt", "answer") for layer in config["model"]["layers"]}
@@ -750,6 +837,8 @@ def run_inference(config, records, output_dir, *, backend="hf", max_records=None
         if done[record["record_id"]]["correct"]:
             counts[split] = counts.get(split, 0) + 1
             selected.append(record["source_id"])
+    if originals_only:
+        return summary("originals_complete")
     for source in selected:
         for record in panels[source]:
             if record["record_id"] not in done and not write_record(record):

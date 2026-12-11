@@ -1,0 +1,21 @@
+{
+  "H2": "exploratory; each family held out in turn; synchronized resampling across families",
+  "author": "Ruihan Sun",
+  "bootstrap_repetitions": 10000,
+  "bootstrap_seed": 2026112205,
+  "date": "2026-11-22",
+  "freeze_before_stability": true,
+  "measurement_diagnostics": "combined and each family, per partition and overall; 0.5 is descriptive only",
+  "negative_control": {
+    "count": 1,
+    "kind": "whole_structure_training_target_permutation",
+    "scope": "diagnostic, not a permutation p value",
+    "seed": 2026112207
+  },
+  "package_hash": "55e08331bd3a5428b20f8924ab29e8b68a0dbe7d854221da0df28b410a33612c",
+  "primary_test": "paired_absolute_mse_improvement",
+  "runtime_accounting": "Analysis jobs after collection use the existing analysis budget. Small offline checks while collection is active overlap charged collection wall time; do not double count.",
+  "stability_scoring": "Load frozen fitted models; add only independent response input arrays to their data cache; no refitting or model selection.",
+  "test_outcome_redaction": "Fit functions receive train/validation measurement targets only. Non-training feature correctness and gold fields are removed.",
+  "test_outcomes_used_to_specify_analysis": false
+}

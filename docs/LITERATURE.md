@@ -1,3 +1,5 @@
+> Historical scoping notes from the early workflow. The current experiment is defined in [PROTOCOL.md](PROTOCOL.md); this file is not a claim of a comprehensive current literature review.
+
 # Prior-work ledger carried into implementation
 
 This records the approved plan's focused literature check. It is not a systematic review, a complete bibliography or evidence of novelty. Before submission, recheck bibliographic metadata, current versions, full-text methods and each claim, then populate BibTeX. Do not infer exact methods from inaccessible full text.

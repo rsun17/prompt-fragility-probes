@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "workflow": "signed-main-balanced-v1",
+  "amendment": "diagnostic-noise-reference-2026-11-22",
+  "model": {
+    "name": "Qwen/Qwen2.5-3B-Instruct",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "dtype": "float16", "device": "mps", "batch_size": 1,
+    "do_sample": true, "temperature": 0.7, "top_p": 1.0, "top_k": 0,
+    "repetition_penalty": 1.0, "num_beams": 1,
+    "max_new_tokens": 1024, "layers": [9, 18, 27, 36]
+  },
+  "dataset": {
+    "phase": "main", "seed": 2026112203, "candidates": 120,
+    "max_atoms": 8, "variants_per_family": 4,
+    "split_ratios": [0.5, 0.2, 0.3], "response_format": "explanation",
+    "source_correct_filter": false
+  },
+  "measurement": {
+    "design": "balanced-four-v1", "seed": 2026112204,
+    "blocks": ["A", "B"], "original_answers_per_block": 4,
+    "answers_per_variant_per_block": 1,
+    "feature_responses_per_question": 1,
+    "noise_ratio_reference": 0.5, "noise_ratio_role": "diagnostic_only"
+  },
+  "inference": {"answer_readout": "normalized_answer_v1", "deterministic_algorithms": false},
+  "learning": {
+    "alphas": [0.1, 1, 10, 100, 1000], "folds": 3,
+    "tree_depths": [1, 2, 3, 4], "text_max_features": [128, 512, 2048, 4096]
+  },
+  "evaluation": {
+    "primary": "paired_absolute_mse_improvement",
+    "bootstrap_repetitions": 10000, "bootstrap_seed": 2026112205,
+    "h2_role": "exploratory", "stability_groups": 20,
+    "extra_feature_answers_per_stability_group": 2,
+    "stability_selection_seed": 2026112206
+  },
+  "budget": {
+    "planning_target_s": 216000, "hard_cap_s": 234000,
+    "analysis_reserve_s": 14400, "stability_reserve_s": 3600,
+    "default_session_s": 3600, "watchdog_margin_s": 30,
+    "new_answer_margin_s": 180, "collection_headroom": 1.25
+  }
+}

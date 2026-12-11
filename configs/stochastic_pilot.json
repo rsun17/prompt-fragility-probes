@@ -1,0 +1,53 @@
+{
+  "schema_version": 2,
+  "workflow": "signed-degradation-v1",
+  "model": {
+    "name": "Qwen/Qwen2.5-3B-Instruct",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "dtype": "float16",
+    "device": "mps",
+    "batch_size": 1,
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_p": 1.0,
+    "top_k": 0,
+    "repetition_penalty": 1.0,
+    "num_beams": 1,
+    "max_new_tokens": 1024,
+    "layers": [9, 18, 27, 36]
+  },
+  "dataset": {
+    "phase": "pilot",
+    "calibration_structures": 16,
+    "selection_seed": 20261121,
+    "source_correct_filter": false,
+    "variants_per_family": 4,
+    "main_minimum_structures": 120,
+    "main_split_ratios": [0.5, 0.2, 0.3]
+  },
+  "measurement": {
+    "levels": [2, 4, 8],
+    "seed": 2026112101,
+    "noise_ratio_max": 0.5,
+    "feature_responses_per_question": 1,
+    "engineering_repeat_sources": 4,
+    "engineering_repeats_per_source": 2
+  },
+  "inference": {
+    "answer_readout": "normalized_answer_v1",
+    "deterministic_algorithms": false
+  },
+  "learning": {
+    "alphas": [0.1, 1, 10, 100, 1000],
+    "folds": 3,
+    "tree_depths": [1, 2, 3, 4],
+    "text_max_features": [128, 512, 2048, 4096]
+  },
+  "budget": {
+    "project_cap_s": 144000,
+    "pilot_cap_s": 21600,
+    "default_session_s": 3600,
+    "watchdog_margin_s": 30,
+    "new_answer_margin_s": 180
+  }
+}

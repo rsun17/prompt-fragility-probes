@@ -1,0 +1,11 @@
+{
+  "fix_id": "cached_confidence_reference_v1",
+  "checks_passed": true,
+  "scientific_settings_changed": false,
+  "resumes_after_saved_answers": 694,
+  "evidence_sha256": {
+    "confidence_verifier.json": "fc17c809f990cb46b03540592c197eea0c7d05ecde5833c4611ebe3988733976",
+    "confidence_rechecks.json": "01614a57334f1217b5bedf32df8cc4260b0216ce9df43fc27d3968b0790f24c6"
+  },
+  "scope": "Historical numerical confidence verification on a saved response; no new sampled answer or human-review record."
+}

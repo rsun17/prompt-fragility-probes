@@ -38,6 +38,13 @@ _INSTRUCTIONS = (
     "NO means not entailed, rather than necessarily false. Give a short explanation "
     "and end with exactly Answer: YES or Answer: NO."
 )
+RESPONSE_INSTRUCTIONS = {
+    "explanation": "Give a short explanation and end with exactly Answer: YES or Answer: NO.",
+    "answer_only": "Respond with exactly one line: Answer: YES or Answer: NO. Do not include an explanation or any other text.",
+    "bounded_explanation": ('Give a short explanation in at most three short sentences. '
+        'Use plain text only, without Markdown. On a separate final line, write exactly '
+        '"Answer: YES" or "Answer: NO". Write nothing after that final answer line.'),
+}
 
 
 def render_expression(expr: dict, names: dict[str, str], template_id: int = 0) -> str:
@@ -70,7 +77,8 @@ def render_expression(expr: dict, names: dict[str, str], template_id: int = 0) -
     raise ValueError(f"Unsupported Boolean operator: {op!r}")
 
 
-def render_prompt(problem: dict, names: dict[str, str], template_id: int = 0) -> str:
+def render_prompt(problem: dict, names: dict[str, str], template_id: int = 0,
+                  response_format: str = "explanation") -> str:
     atoms = problem_atoms(problem)
     if not isinstance(template_id, int) or isinstance(template_id, bool) or not 0 <= template_id <= 4:
         raise ValueError("template_id must be an integer from 0 through 4")
@@ -83,11 +91,27 @@ def render_prompt(problem: dict, names: dict[str, str], template_id: int = 0) ->
     premises = "\n".join(f"{i + 1}. {render_expression(p, names, template_id)}."
                          for i, p in enumerate(problem["premises"]))
     query = render_expression(problem["query"], names, template_id)
-    return f"{_INSTRUCTIONS}\n\n{header}\n{premises}\n\nQuery: ({query}).\nIs the query entailed?"
+    if response_format not in RESPONSE_INSTRUCTIONS:
+        raise ValueError("Unknown response format")
+    instructions = _INSTRUCTIONS.replace(RESPONSE_INSTRUCTIONS["explanation"], RESPONSE_INSTRUCTIONS[response_format])
+    return f"{instructions}\n\n{header}\n{premises}\n\nQuery: ({query}).\nIs the query entailed?"
 
 
 def _literal(name: str, positive: bool) -> dict:
     return atom(name) if positive else negate(atom(name))
+
+
+def with_response_format(records: list[dict], response_format: str) -> list[dict]:
+    """Change only the response instruction, preserving logical identities."""
+    if response_format not in RESPONSE_INSTRUCTIONS:
+        raise ValueError("Unknown response format")
+    result = deepcopy(records)
+    for row in result:
+        row["response_format"] = response_format
+        rendering = row["rendering"]
+        row["prompt"] = render_prompt(row["ast"], rendering["atom_names"],
+                                      rendering["template_id"], response_format)
+    return result
 
 
 def _random_expression(rng: random.Random, names: list[str], depth: int) -> dict:
@@ -351,7 +375,7 @@ def make_manifest(config: dict, exclude_structures=None) -> list[dict]:
             records.append(_record(renamed, structure_id, split, "rename", index, rendering, mode))
             rendering = {**base_rendering, "template_id": index + 1}
             records.append(_record(problem, structure_id, split, "template", index, rendering, mode))
-    return records
+    return with_response_format(records, dataset["response_format"]) if "response_format" in dataset else records
 
 
 def validate_manifest(records: list[dict]) -> dict:
@@ -418,7 +442,10 @@ def validate_manifest(records: list[dict]) -> dict:
             restored = rename_problem(record["ast"], {value: key for key, value in mapping.items()})
             if normalized_problem(restored) != original_normalized:
                 raise ValueError("Transformation changed the logical structure")
-            if render_prompt(record["ast"], rendering["atom_names"], rendering["template_id"]) != record["prompt"]:
+            response_format = record.get("response_format", "explanation")
+            if response_format != original.get("response_format", "explanation"):
+                raise ValueError("Response format must be identical within a source group")
+            if render_prompt(record["ast"], rendering["atom_names"], rendering["template_id"], response_format) != record["prompt"]:
                 raise ValueError("Prompt does not match its recorded AST/rendering")
             family = record["family"]
             if family == "original":

@@ -1,0 +1,886 @@
+{
+  "sessions": [
+    {
+      "clean_worker_exit": true,
+      "initial_records": 0,
+      "mode": "two_process_labels",
+      "new_published": 2,
+      "pid": 23424,
+      "saved_records": 2,
+      "session_dir": "parallel_execution/sessions/d6748f1f2be54086b03a21396f363696",
+      "through": 2,
+      "worker_wall_s": 90.28497883299133,
+      "workers": [
+        {
+          "loading_warmup_s": 7.39887124998495,
+          "pid": 23425
+        },
+        {
+          "loading_warmup_s": 7.372414542012848,
+          "pid": 23426
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 2,
+      "mode": "two_process_labels",
+      "new_published": 2,
+      "pid": 23820,
+      "saved_records": 4,
+      "session_dir": "parallel_execution/sessions/e1778bad98144b5691c50999aabb58a1",
+      "through": 4,
+      "worker_wall_s": 67.82405395800015,
+      "workers": [
+        {
+          "loading_warmup_s": 5.156642791989725,
+          "pid": 23821
+        },
+        {
+          "loading_warmup_s": 5.156917332991725,
+          "pid": 23822
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 4,
+      "mode": "two_process_labels",
+      "new_published": 31,
+      "pid": 24587,
+      "saved_records": 35,
+      "session_dir": "parallel_execution/sessions/ad45716038a540a9b259e0dd43ea226e",
+      "through": 1152,
+      "worker_wall_s": 744.0203643749992,
+      "workers": [
+        {
+          "loading_warmup_s": 7.160156666999683,
+          "pid": 24588
+        },
+        {
+          "loading_warmup_s": 7.219096916989656,
+          "pid": 24589
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 35,
+      "mode": "two_process_labels",
+      "new_published": 27,
+      "pid": 27872,
+      "saved_records": 62,
+      "session_dir": "parallel_execution/sessions/677db264da354d0abe951ad8c643c1b2",
+      "through": 1152,
+      "worker_wall_s": 716.3940769999754,
+      "workers": [
+        {
+          "loading_warmup_s": 5.494840041996213,
+          "pid": 27873
+        },
+        {
+          "loading_warmup_s": 5.495355833001668,
+          "pid": 27874
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 62,
+      "mode": "two_process_labels",
+      "new_published": 33,
+      "pid": 31052,
+      "saved_records": 95,
+      "session_dir": "parallel_execution/sessions/5be42de2e66d44e49f5aa2145cbe39d4",
+      "through": 1152,
+      "worker_wall_s": 716.8507452499762,
+      "workers": [
+        {
+          "loading_warmup_s": 5.192431250005029,
+          "pid": 31053
+        },
+        {
+          "loading_warmup_s": 5.191438042005757,
+          "pid": 31054
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 95,
+      "mode": "two_process_labels",
+      "new_published": 24,
+      "pid": 34269,
+      "saved_records": 119,
+      "session_dir": "parallel_execution/sessions/a4bd36b5db5d4960886f4008339986da",
+      "through": 1152,
+      "worker_wall_s": 708.6870686249749,
+      "workers": [
+        {
+          "loading_warmup_s": 5.185345041012624,
+          "pid": 34270
+        },
+        {
+          "loading_warmup_s": 5.185417208005674,
+          "pid": 34271
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 119,
+      "mode": "two_process_labels",
+      "new_published": 26,
+      "pid": 36656,
+      "saved_records": 145,
+      "session_dir": "parallel_execution/sessions/556f31c493fd40d085e26c177486040c",
+      "through": 1152,
+      "worker_wall_s": 747.4722212499764,
+      "workers": [
+        {
+          "loading_warmup_s": 5.5282693750050385,
+          "pid": 36657
+        },
+        {
+          "loading_warmup_s": 5.528194915998029,
+          "pid": 36658
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 145,
+      "mode": "two_process_labels",
+      "new_published": 32,
+      "pid": 39483,
+      "saved_records": 177,
+      "session_dir": "parallel_execution/sessions/bd3f72dd3b3c4982826dbc7a0d1c48cc",
+      "through": 1152,
+      "worker_wall_s": 738.2984246249835,
+      "workers": [
+        {
+          "loading_warmup_s": 5.104180666996399,
+          "pid": 39484
+        },
+        {
+          "loading_warmup_s": 5.10305979201803,
+          "pid": 39485
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 177,
+      "mode": "two_process_labels",
+      "new_published": 29,
+      "pid": 42365,
+      "saved_records": 206,
+      "session_dir": "parallel_execution/sessions/5755c901252b4a3d95f6acb8631ac697",
+      "through": 1152,
+      "worker_wall_s": 703.970959083992,
+      "workers": [
+        {
+          "loading_warmup_s": 5.15899283401086,
+          "pid": 42366
+        },
+        {
+          "loading_warmup_s": 5.15909054200165,
+          "pid": 42367
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 206,
+      "mode": "two_process_labels",
+      "new_published": 34,
+      "pid": 45304,
+      "saved_records": 240,
+      "session_dir": "parallel_execution/sessions/b4dc38605d754671a042a3eb5b34b26c",
+      "through": 1152,
+      "worker_wall_s": 704.2418220000109,
+      "workers": [
+        {
+          "loading_warmup_s": 5.151798957987921,
+          "pid": 45305
+        },
+        {
+          "loading_warmup_s": 5.151724708004622,
+          "pid": 45306
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 240,
+      "mode": "two_process_labels",
+      "new_published": 30,
+      "pid": 48119,
+      "saved_records": 270,
+      "session_dir": "parallel_execution/sessions/0916dadf404f49fb9eeaf0b24d8bdc1c",
+      "through": 1152,
+      "worker_wall_s": 725.6234014579968,
+      "workers": [
+        {
+          "loading_warmup_s": 5.244372124987422,
+          "pid": 48120
+        },
+        {
+          "loading_warmup_s": 5.243645665992517,
+          "pid": 48121
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 270,
+      "mode": "two_process_labels",
+      "new_published": 25,
+      "pid": 51160,
+      "saved_records": 295,
+      "session_dir": "parallel_execution/sessions/b5614c613516435c8cad4a5b99367bfd",
+      "through": 1152,
+      "worker_wall_s": 721.5161844590039,
+      "workers": [
+        {
+          "loading_warmup_s": 5.630492750002304,
+          "pid": 51161
+        },
+        {
+          "loading_warmup_s": 5.629969250003342,
+          "pid": 51162
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 295,
+      "mode": "two_process_labels",
+      "new_published": 31,
+      "pid": 54127,
+      "saved_records": 326,
+      "session_dir": "parallel_execution/sessions/163d645316e84c6389770e1db6ba3e86",
+      "through": 1152,
+      "worker_wall_s": 717.6259083750192,
+      "workers": [
+        {
+          "loading_warmup_s": 5.533567417005543,
+          "pid": 54128
+        },
+        {
+          "loading_warmup_s": 5.533024665986886,
+          "pid": 54129
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 326,
+      "mode": "two_process_labels",
+      "new_published": 28,
+      "pid": 57380,
+      "saved_records": 354,
+      "session_dir": "parallel_execution/sessions/f4e2efaeb4a0416288ad4511f10e6b9e",
+      "through": 1152,
+      "worker_wall_s": 733.4877379170211,
+      "workers": [
+        {
+          "loading_warmup_s": 5.202215583005454,
+          "pid": 57381
+        },
+        {
+          "loading_warmup_s": 5.2021473750064615,
+          "pid": 57382
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 354,
+      "mode": "two_process_labels",
+      "new_published": 35,
+      "pid": 60641,
+      "saved_records": 389,
+      "session_dir": "parallel_execution/sessions/1c0c6d0ccaec43a095b4f9ae5be30f24",
+      "through": 1152,
+      "worker_wall_s": 736.9564167920034,
+      "workers": [
+        {
+          "loading_warmup_s": 5.0800682910194155,
+          "pid": 60661
+        },
+        {
+          "loading_warmup_s": 5.080337541003246,
+          "pid": 60662
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 389,
+      "mode": "two_process_labels",
+      "new_published": 25,
+      "pid": 63929,
+      "saved_records": 414,
+      "session_dir": "parallel_execution/sessions/f42d9d46c19447829593053d535238e0",
+      "through": 1152,
+      "worker_wall_s": 709.6835177090252,
+      "workers": [
+        {
+          "loading_warmup_s": 5.1598198330029845,
+          "pid": 63930
+        },
+        {
+          "loading_warmup_s": 5.157105583988596,
+          "pid": 63931
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 414,
+      "mode": "two_process_labels",
+      "new_published": 29,
+      "pid": 66431,
+      "saved_records": 443,
+      "session_dir": "parallel_execution/sessions/e9d4f8eeb22a449eb6bc655bcdc7b9cc",
+      "through": 1152,
+      "worker_wall_s": 725.1836648749886,
+      "workers": [
+        {
+          "loading_warmup_s": 5.106691666005645,
+          "pid": 66449
+        },
+        {
+          "loading_warmup_s": 5.106942540995078,
+          "pid": 66450
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 443,
+      "mode": "two_process_labels",
+      "new_published": 32,
+      "pid": 69507,
+      "saved_records": 475,
+      "session_dir": "parallel_execution/sessions/acf4c92117f14b22b8e78aa109bd2d4f",
+      "through": 1152,
+      "worker_wall_s": 763.9510205420083,
+      "workers": [
+        {
+          "loading_warmup_s": 5.257580000004964,
+          "pid": 69508
+        },
+        {
+          "loading_warmup_s": 5.256232332991203,
+          "pid": 69509
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 475,
+      "mode": "two_process_labels",
+      "new_published": 26,
+      "pid": 72982,
+      "saved_records": 501,
+      "session_dir": "parallel_execution/sessions/d43ce70500b34a238dbda915ec5dc2de",
+      "through": 1152,
+      "worker_wall_s": 696.6086318340094,
+      "workers": [
+        {
+          "loading_warmup_s": 5.27146904199617,
+          "pid": 72983
+        },
+        {
+          "loading_warmup_s": 5.271152417000849,
+          "pid": 72984
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 501,
+      "mode": "two_process_labels",
+      "new_published": 33,
+      "pid": 75580,
+      "saved_records": 534,
+      "session_dir": "parallel_execution/sessions/92eb411a9ec2472b8d4ee3d6624b5455",
+      "through": 1152,
+      "worker_wall_s": 725.9742701670039,
+      "workers": [
+        {
+          "loading_warmup_s": 5.198279542004457,
+          "pid": 75592
+        },
+        {
+          "loading_warmup_s": 5.19714958302211,
+          "pid": 75593
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 534,
+      "mode": "two_process_labels",
+      "new_published": 27,
+      "pid": 78779,
+      "saved_records": 561,
+      "session_dir": "parallel_execution/sessions/bc610cbf3f9a4622a69e47d8c6cc8453",
+      "through": 1152,
+      "worker_wall_s": 721.5411282090063,
+      "workers": [
+        {
+          "loading_warmup_s": 5.296457958000246,
+          "pid": 78780
+        },
+        {
+          "loading_warmup_s": 5.286244832997909,
+          "pid": 78781
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 561,
+      "mode": "two_process_labels",
+      "new_published": 23,
+      "pid": 81471,
+      "saved_records": 584,
+      "session_dir": "parallel_execution/sessions/b89b391d8b4a480d94e406316abcf5e3",
+      "through": 1152,
+      "worker_wall_s": 728.4840630829858,
+      "workers": [
+        {
+          "loading_warmup_s": 7.561908792005852,
+          "pid": 81472
+        },
+        {
+          "loading_warmup_s": 7.580222874996252,
+          "pid": 81473
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 584,
+      "mode": "two_process_labels",
+      "new_published": 30,
+      "pid": 83882,
+      "saved_records": 614,
+      "session_dir": "parallel_execution/sessions/f187696c26ea45a8a71e285c559b78d6",
+      "through": 1152,
+      "worker_wall_s": 739.2284674999828,
+      "workers": [
+        {
+          "loading_warmup_s": 5.200207708985545,
+          "pid": 83883
+        },
+        {
+          "loading_warmup_s": 5.199864624999464,
+          "pid": 83884
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 614,
+      "mode": "two_process_labels",
+      "new_published": 28,
+      "pid": 86750,
+      "saved_records": 642,
+      "session_dir": "parallel_execution/sessions/ca2b741eed954230a88c91db929b9298",
+      "through": 1152,
+      "worker_wall_s": 723.008963500004,
+      "workers": [
+        {
+          "loading_warmup_s": 5.717668208992109,
+          "pid": 86752
+        },
+        {
+          "loading_warmup_s": 5.717731790995458,
+          "pid": 86753
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 642,
+      "mode": "two_process_labels",
+      "new_published": 33,
+      "pid": 89899,
+      "saved_records": 675,
+      "session_dir": "parallel_execution/sessions/862e48b3a8074562953c73c6a594c0b7",
+      "through": 1152,
+      "worker_wall_s": 697.1660150410025,
+      "workers": [
+        {
+          "loading_warmup_s": 5.2308762500179,
+          "pid": 89900
+        },
+        {
+          "loading_warmup_s": 5.23079949998646,
+          "pid": 89901
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 675,
+      "mode": "two_process_labels",
+      "new_published": 28,
+      "pid": 93119,
+      "saved_records": 703,
+      "session_dir": "parallel_execution/sessions/69811824bd7b463499053b27b8c12067",
+      "through": 1152,
+      "worker_wall_s": 742.963140583015,
+      "workers": [
+        {
+          "loading_warmup_s": 5.176612041977933,
+          "pid": 93133
+        },
+        {
+          "loading_warmup_s": 5.176329082984012,
+          "pid": 93134
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 703,
+      "mode": "two_process_labels",
+      "new_published": 24,
+      "pid": 95599,
+      "saved_records": 727,
+      "session_dir": "parallel_execution/sessions/66ab3c9578be4a269d8891c912ed37bb",
+      "through": 1152,
+      "worker_wall_s": 709.8016814999864,
+      "workers": [
+        {
+          "loading_warmup_s": 5.176041500002611,
+          "pid": 95600
+        },
+        {
+          "loading_warmup_s": 5.1744461670168675,
+          "pid": 95601
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 727,
+      "mode": "two_process_labels",
+      "new_published": 30,
+      "pid": 98727,
+      "saved_records": 757,
+      "session_dir": "parallel_execution/sessions/8976196b270b42b39533ae0957a29c1d",
+      "through": 1152,
+      "worker_wall_s": 713.8113815000106,
+      "workers": [
+        {
+          "loading_warmup_s": 5.261953209002968,
+          "pid": 98732
+        },
+        {
+          "loading_warmup_s": 5.262449250003556,
+          "pid": 98733
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 757,
+      "mode": "two_process_labels",
+      "new_published": 30,
+      "pid": 2436,
+      "saved_records": 787,
+      "session_dir": "parallel_execution/sessions/77e080777c594710aefe506fa49cbb2a",
+      "through": 1152,
+      "worker_wall_s": 757.8654990410141,
+      "workers": [
+        {
+          "loading_warmup_s": 5.716052709001815,
+          "pid": 2437
+        },
+        {
+          "loading_warmup_s": 5.717364082986023,
+          "pid": 2438
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 787,
+      "mode": "two_process_labels",
+      "new_published": 32,
+      "pid": 6149,
+      "saved_records": 819,
+      "session_dir": "parallel_execution/sessions/64d02821d6414ba096e2f39aa580c4a2",
+      "through": 1152,
+      "worker_wall_s": 729.5141385830066,
+      "workers": [
+        {
+          "loading_warmup_s": 5.411625875014579,
+          "pid": 6150
+        },
+        {
+          "loading_warmup_s": 5.411470791004831,
+          "pid": 6151
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 819,
+      "mode": "two_process_labels",
+      "new_published": 26,
+      "pid": 9591,
+      "saved_records": 845,
+      "session_dir": "parallel_execution/sessions/5a6c4fcdd38b47e9be5e8defc71b3660",
+      "through": 1152,
+      "worker_wall_s": 725.0410104170151,
+      "workers": [
+        {
+          "loading_warmup_s": 5.356208000011975,
+          "pid": 9592
+        },
+        {
+          "loading_warmup_s": 5.353698582999641,
+          "pid": 9593
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 845,
+      "mode": "two_process_labels",
+      "new_published": 25,
+      "pid": 10169,
+      "saved_records": 870,
+      "session_dir": "parallel_execution/sessions/8baef29f8da14307bb7573b8572c8364",
+      "through": 1152,
+      "worker_wall_s": 707.0009262499807,
+      "workers": [
+        {
+          "loading_warmup_s": 5.866925292008091,
+          "pid": 10170
+        },
+        {
+          "loading_warmup_s": 5.908210624998901,
+          "pid": 10171
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 870,
+      "mode": "two_process_labels",
+      "new_published": 34,
+      "pid": 11188,
+      "saved_records": 904,
+      "session_dir": "parallel_execution/sessions/595aa90fff84451d9bc923d0800c74d8",
+      "through": 1152,
+      "worker_wall_s": 718.6551006659865,
+      "workers": [
+        {
+          "loading_warmup_s": 5.399784792010905,
+          "pid": 11189
+        },
+        {
+          "loading_warmup_s": 5.399542999977712,
+          "pid": 11190
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 904,
+      "mode": "two_process_labels",
+      "new_published": 27,
+      "pid": 11893,
+      "saved_records": 931,
+      "session_dir": "parallel_execution/sessions/787974a775d8463c8450e66cb3a10ee9",
+      "through": 1152,
+      "worker_wall_s": 748.2466269170109,
+      "workers": [
+        {
+          "loading_warmup_s": 5.774347166996449,
+          "pid": 11894
+        },
+        {
+          "loading_warmup_s": 5.774070083978586,
+          "pid": 11895
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 931,
+      "mode": "two_process_labels",
+      "new_published": 32,
+      "pid": 12505,
+      "saved_records": 963,
+      "session_dir": "parallel_execution/sessions/cbb1f3ae1e7a4ba98136761eb3c5da56",
+      "through": 1152,
+      "worker_wall_s": 733.7240640000091,
+      "workers": [
+        {
+          "loading_warmup_s": 5.210916042007739,
+          "pid": 12506
+        },
+        {
+          "loading_warmup_s": 5.210956333001377,
+          "pid": 12507
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 963,
+      "mode": "two_process_labels",
+      "new_published": 28,
+      "pid": 13299,
+      "saved_records": 991,
+      "session_dir": "parallel_execution/sessions/ee1b4915ab92497481ddb4a4242fb20e",
+      "through": 1152,
+      "worker_wall_s": 739.2115659580159,
+      "workers": [
+        {
+          "loading_warmup_s": 5.226684249995742,
+          "pid": 13300
+        },
+        {
+          "loading_warmup_s": 5.2267452079977375,
+          "pid": 13301
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 991,
+      "mode": "two_process_labels",
+      "new_published": 24,
+      "pid": 14596,
+      "saved_records": 1015,
+      "session_dir": "parallel_execution/sessions/5c6f7524a6054aa88a88eb932c90e4df",
+      "through": 1152,
+      "worker_wall_s": 760.6399846670101,
+      "workers": [
+        {
+          "loading_warmup_s": 5.371714166976744,
+          "pid": 14597
+        },
+        {
+          "loading_warmup_s": 5.364358374994481,
+          "pid": 14598
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 1015,
+      "mode": "two_process_labels",
+      "new_published": 29,
+      "pid": 15543,
+      "saved_records": 1044,
+      "session_dir": "parallel_execution/sessions/c7adc5d90d2145ecbbb0c7cde1ce47b0",
+      "through": 1152,
+      "worker_wall_s": 750.8584356670035,
+      "workers": [
+        {
+          "loading_warmup_s": 5.369309957983205,
+          "pid": 15544
+        },
+        {
+          "loading_warmup_s": 5.367353165987879,
+          "pid": 15545
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 1044,
+      "mode": "two_process_labels",
+      "new_published": 27,
+      "pid": 16177,
+      "saved_records": 1071,
+      "session_dir": "parallel_execution/sessions/e0110c0d14d1463bbdcaa39f98b8089d",
+      "through": 1152,
+      "worker_wall_s": 730.2880377910042,
+      "workers": [
+        {
+          "loading_warmup_s": 5.499130625015823,
+          "pid": 16178
+        },
+        {
+          "loading_warmup_s": 5.500812208018033,
+          "pid": 16179
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 1071,
+      "mode": "two_process_labels",
+      "new_published": 33,
+      "pid": 16465,
+      "saved_records": 1104,
+      "session_dir": "parallel_execution/sessions/392dbe98b5ac4fe890f6c35100aa2aa4",
+      "through": 1152,
+      "worker_wall_s": 729.8546281250019,
+      "workers": [
+        {
+          "loading_warmup_s": 5.209880542010069,
+          "pid": 16466
+        },
+        {
+          "loading_warmup_s": 5.209715042001335,
+          "pid": 16467
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 1104,
+      "mode": "two_process_labels",
+      "new_published": 28,
+      "pid": 16668,
+      "saved_records": 1132,
+      "session_dir": "parallel_execution/sessions/9816c28d00214d628df293eebd2b1d56",
+      "through": 1152,
+      "worker_wall_s": 748.877425542014,
+      "workers": [
+        {
+          "loading_warmup_s": 5.094752958015306,
+          "pid": 16669
+        },
+        {
+          "loading_warmup_s": 5.095017749990802,
+          "pid": 16670
+        }
+      ]
+    },
+    {
+      "clean_worker_exit": true,
+      "initial_records": 1132,
+      "mode": "two_process_labels",
+      "new_published": 20,
+      "pid": 17090,
+      "saved_records": 1152,
+      "session_dir": "parallel_execution/sessions/b2f6d51b8abe49eeb06fd9d057ec6282",
+      "through": 1152,
+      "worker_wall_s": 468.3658346250013,
+      "workers": [
+        {
+          "loading_warmup_s": 5.034443166019628,
+          "pid": 17091
+        },
+        {
+          "loading_warmup_s": 5.034040291007841,
+          "pid": 17092
+        }
+      ]
+    }
+  ]
+}

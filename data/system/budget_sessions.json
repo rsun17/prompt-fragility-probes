@@ -1,0 +1,1357 @@
+{
+  "schema_version": 1,
+  "scope": "Migrated study ledger through Supplement A verification; earlier greedy-format pilots are outside this ledger.",
+  "planning_target_s": 216000,
+  "hard_cap_s": 234000,
+  "sessions": [
+    {
+      "session_index": 0,
+      "category": "analysis",
+      "charged_s": 60,
+      "status": "finished"
+    },
+    {
+      "session_index": 1,
+      "category": "pilot",
+      "charged_s": 161.05223745799958,
+      "status": "finished"
+    },
+    {
+      "session_index": 2,
+      "category": "pilot",
+      "charged_s": 823.1322323750028,
+      "status": "finished"
+    },
+    {
+      "session_index": 3,
+      "category": "pilot",
+      "charged_s": 9442.600845499997,
+      "status": "finished"
+    },
+    {
+      "session_index": 4,
+      "category": "pilot",
+      "charged_s": 0.34364512500178535,
+      "status": "finished"
+    },
+    {
+      "session_index": 5,
+      "category": "pilot",
+      "charged_s": 60,
+      "status": "finished"
+    },
+    {
+      "session_index": 6,
+      "category": "pilot",
+      "charged_s": 0.8805886670015752,
+      "status": "finished"
+    },
+    {
+      "session_index": 7,
+      "category": "efficiency_validation",
+      "charged_s": 11.531574082997395,
+      "status": "finished"
+    },
+    {
+      "session_index": 8,
+      "category": "efficiency_validation",
+      "charged_s": 10.672537374994135,
+      "status": "finished"
+    },
+    {
+      "session_index": 9,
+      "category": "efficiency_validation",
+      "charged_s": 0.03620450000016717,
+      "status": "finished"
+    },
+    {
+      "session_index": 10,
+      "category": "efficiency_validation",
+      "charged_s": 0.19385745899489848,
+      "status": "finished"
+    },
+    {
+      "session_index": 11,
+      "category": "efficiency_validation",
+      "charged_s": 60,
+      "status": "finished"
+    },
+    {
+      "session_index": 12,
+      "category": "efficiency_validation",
+      "charged_s": 116.60566062499856,
+      "status": "finished"
+    },
+    {
+      "session_index": 13,
+      "category": "efficiency_validation",
+      "charged_s": 0.02786550000018906,
+      "status": "finished"
+    },
+    {
+      "session_index": 14,
+      "category": "efficiency_validation",
+      "charged_s": 983.664193042001,
+      "status": "finished"
+    },
+    {
+      "session_index": 15,
+      "category": "efficiency_validation",
+      "charged_s": 0.21253962499758927,
+      "status": "finished"
+    },
+    {
+      "session_index": 16,
+      "category": "calibration",
+      "charged_s": 11.745801749995735,
+      "status": "finished"
+    },
+    {
+      "session_index": 17,
+      "category": "calibration",
+      "charged_s": 0.0033710829957271926,
+      "status": "finished"
+    },
+    {
+      "session_index": 18,
+      "category": "calibration",
+      "charged_s": 11.354819541003963,
+      "status": "finished"
+    },
+    {
+      "session_index": 19,
+      "category": "calibration",
+      "charged_s": 0.26857920800102875,
+      "status": "finished"
+    },
+    {
+      "session_index": 20,
+      "category": "calibration",
+      "charged_s": 8701.077377083006,
+      "status": "finished"
+    },
+    {
+      "session_index": 21,
+      "category": "calibration",
+      "charged_s": 60,
+      "status": "finished"
+    },
+    {
+      "session_index": 22,
+      "category": "calibration",
+      "charged_s": 1.0417734590009786,
+      "status": "finished"
+    },
+    {
+      "session_index": 23,
+      "category": "calibration",
+      "charged_s": 0.01761120899755042,
+      "status": "finished"
+    },
+    {
+      "session_index": 24,
+      "category": "calibration",
+      "charged_s": 0.3025831249979092,
+      "status": "finished"
+    },
+    {
+      "session_index": 25,
+      "category": "calibration",
+      "charged_s": 12.100963582997792,
+      "status": "finished"
+    },
+    {
+      "session_index": 26,
+      "category": "calibration",
+      "charged_s": 0.2474515420035459,
+      "status": "finished"
+    },
+    {
+      "session_index": 27,
+      "category": "calibration",
+      "charged_s": 134.68514020799194,
+      "status": "finished"
+    },
+    {
+      "session_index": 28,
+      "category": "calibration",
+      "charged_s": 0.29213312499632593,
+      "status": "finished"
+    },
+    {
+      "session_index": 29,
+      "category": "contingency",
+      "charged_s": 7532.032149417006,
+      "status": "finished"
+    },
+    {
+      "session_index": 30,
+      "category": "calibration",
+      "charged_s": 0.7768493339972338,
+      "status": "finished"
+    },
+    {
+      "session_index": 31,
+      "category": "calibration",
+      "charged_s": 0.20292850000259932,
+      "status": "finished"
+    },
+    {
+      "session_index": 32,
+      "category": "contingency",
+      "charged_s": 15.591685584004153,
+      "status": "finished"
+    },
+    {
+      "session_index": 33,
+      "category": "contingency",
+      "charged_s": 14.27459658299631,
+      "status": "finished"
+    },
+    {
+      "session_index": 34,
+      "category": "contingency",
+      "charged_s": 0.995269000006374,
+      "status": "finished"
+    },
+    {
+      "session_index": 35,
+      "category": "contingency",
+      "charged_s": 0.27294908299518283,
+      "status": "finished"
+    },
+    {
+      "session_index": 36,
+      "category": "contingency",
+      "charged_s": 60.0,
+      "status": "finished"
+    },
+    {
+      "session_index": 37,
+      "category": "main",
+      "charged_s": 138.48400395800127,
+      "status": "finished"
+    },
+    {
+      "session_index": 38,
+      "category": "contingency",
+      "charged_s": 0.06727374999900348,
+      "status": "finished"
+    },
+    {
+      "session_index": 39,
+      "category": "main",
+      "charged_s": 3410.069278625,
+      "status": "finished"
+    },
+    {
+      "session_index": 40,
+      "category": "main",
+      "charged_s": 3428.443807042,
+      "status": "finished"
+    },
+    {
+      "session_index": 41,
+      "category": "main",
+      "charged_s": 3410.2978229169967,
+      "status": "finished"
+    },
+    {
+      "session_index": 42,
+      "category": "contingency",
+      "charged_s": 27.720610916003352,
+      "status": "finished"
+    },
+    {
+      "session_index": 43,
+      "category": "contingency",
+      "charged_s": 0.3521004580106819,
+      "status": "finished"
+    },
+    {
+      "session_index": 44,
+      "category": "main",
+      "charged_s": 3411.1239150000038,
+      "status": "finished"
+    },
+    {
+      "session_index": 45,
+      "category": "main",
+      "charged_s": 3396.467849499997,
+      "status": "finished"
+    },
+    {
+      "session_index": 46,
+      "category": "main",
+      "charged_s": 3410.9860115839983,
+      "status": "finished"
+    },
+    {
+      "session_index": 47,
+      "category": "main",
+      "charged_s": 1778.8192399580003,
+      "status": "finished"
+    },
+    {
+      "session_index": 48,
+      "category": "contingency",
+      "charged_s": 94.91644833299506,
+      "status": "finished"
+    },
+    {
+      "session_index": 49,
+      "category": "contingency",
+      "charged_s": 23.060156499996083,
+      "status": "finished"
+    },
+    {
+      "session_index": 50,
+      "category": "contingency",
+      "charged_s": 3.6123995000089053,
+      "status": "finished"
+    },
+    {
+      "session_index": 51,
+      "category": "contingency",
+      "charged_s": 15.988776625003084,
+      "status": "finished"
+    },
+    {
+      "session_index": 52,
+      "category": "contingency",
+      "charged_s": 0.5839791250036797,
+      "status": "finished"
+    },
+    {
+      "session_index": 53,
+      "category": "main",
+      "charged_s": 3400.671314833002,
+      "status": "finished"
+    },
+    {
+      "session_index": 54,
+      "category": "main",
+      "charged_s": 3415.357428042,
+      "status": "finished"
+    },
+    {
+      "session_index": 55,
+      "category": "efficiency_validation",
+      "charged_s": 600.5646549590019,
+      "status": "finished"
+    },
+    {
+      "session_index": 56,
+      "category": "main",
+      "charged_s": 3397.2076871669997,
+      "status": "finished"
+    },
+    {
+      "session_index": 57,
+      "category": "contingency",
+      "charged_s": 0.4985045419889502,
+      "status": "finished"
+    },
+    {
+      "session_index": 58,
+      "category": "main",
+      "charged_s": 204.80819087500277,
+      "status": "finished"
+    },
+    {
+      "session_index": 59,
+      "category": "contingency",
+      "charged_s": 0.37225754199607763,
+      "status": "finished"
+    },
+    {
+      "session_index": 60,
+      "category": "main",
+      "charged_s": 1005.9156372080033,
+      "status": "finished"
+    },
+    {
+      "session_index": 61,
+      "category": "contingency",
+      "charged_s": 80.43917770800181,
+      "status": "finished"
+    },
+    {
+      "session_index": 62,
+      "category": "contingency",
+      "charged_s": 83.63220604200615,
+      "status": "finished"
+    },
+    {
+      "session_index": 63,
+      "category": "main",
+      "charged_s": 185.26235645799898,
+      "status": "finished"
+    },
+    {
+      "session_index": 64,
+      "category": "contingency",
+      "charged_s": 0.3432146249979269,
+      "status": "finished"
+    },
+    {
+      "session_index": 65,
+      "category": "main",
+      "charged_s": 733.5004933750024,
+      "status": "finished"
+    },
+    {
+      "session_index": 66,
+      "category": "main",
+      "charged_s": 742.8771653330041,
+      "status": "finished"
+    },
+    {
+      "session_index": 67,
+      "category": "main",
+      "charged_s": 712.3852697080001,
+      "status": "finished"
+    },
+    {
+      "session_index": 68,
+      "category": "main",
+      "charged_s": 743.416652541011,
+      "status": "finished"
+    },
+    {
+      "session_index": 69,
+      "category": "main",
+      "charged_s": 741.7604420419957,
+      "status": "finished"
+    },
+    {
+      "session_index": 70,
+      "category": "main",
+      "charged_s": 723.5198013329937,
+      "status": "finished"
+    },
+    {
+      "session_index": 71,
+      "category": "main",
+      "charged_s": 697.4966010000062,
+      "status": "finished"
+    },
+    {
+      "session_index": 72,
+      "category": "main",
+      "charged_s": 697.8202139579953,
+      "status": "finished"
+    },
+    {
+      "session_index": 73,
+      "category": "main",
+      "charged_s": 729.7859191250027,
+      "status": "finished"
+    },
+    {
+      "session_index": 74,
+      "category": "main",
+      "charged_s": 719.9282771670114,
+      "status": "finished"
+    },
+    {
+      "session_index": 75,
+      "category": "main",
+      "charged_s": 714.1474389579962,
+      "status": "finished"
+    },
+    {
+      "session_index": 76,
+      "category": "main",
+      "charged_s": 714.1542579590023,
+      "status": "finished"
+    },
+    {
+      "session_index": 77,
+      "category": "main",
+      "charged_s": 704.4270217500016,
+      "status": "finished"
+    },
+    {
+      "session_index": 78,
+      "category": "main",
+      "charged_s": 722.6027741669968,
+      "status": "finished"
+    },
+    {
+      "session_index": 79,
+      "category": "main",
+      "charged_s": 719.607416208004,
+      "status": "finished"
+    },
+    {
+      "session_index": 80,
+      "category": "main",
+      "charged_s": 698.2032115000038,
+      "status": "finished"
+    },
+    {
+      "session_index": 81,
+      "category": "main",
+      "charged_s": 713.8365921250079,
+      "status": "finished"
+    },
+    {
+      "session_index": 82,
+      "category": "main",
+      "charged_s": 743.3961490840011,
+      "status": "finished"
+    },
+    {
+      "session_index": 83,
+      "category": "main",
+      "charged_s": 716.6492769589968,
+      "status": "finished"
+    },
+    {
+      "session_index": 84,
+      "category": "main",
+      "charged_s": 715.769022708002,
+      "status": "finished"
+    },
+    {
+      "session_index": 85,
+      "category": "main",
+      "charged_s": 710.009799041989,
+      "status": "finished"
+    },
+    {
+      "session_index": 86,
+      "category": "main",
+      "charged_s": 713.140506124997,
+      "status": "finished"
+    },
+    {
+      "session_index": 87,
+      "category": "main",
+      "charged_s": 725.4031712090073,
+      "status": "finished"
+    },
+    {
+      "session_index": 88,
+      "category": "main",
+      "charged_s": 720.7397237500118,
+      "status": "finished"
+    },
+    {
+      "session_index": 89,
+      "category": "main",
+      "charged_s": 739.0895597079943,
+      "status": "finished"
+    },
+    {
+      "session_index": 90,
+      "category": "main",
+      "charged_s": 718.7358548750053,
+      "status": "finished"
+    },
+    {
+      "session_index": 91,
+      "category": "main",
+      "charged_s": 719.3460393329879,
+      "status": "finished"
+    },
+    {
+      "session_index": 92,
+      "category": "main",
+      "charged_s": 720.8610691250069,
+      "status": "finished"
+    },
+    {
+      "session_index": 93,
+      "category": "main",
+      "charged_s": 718.1962958330114,
+      "status": "finished"
+    },
+    {
+      "session_index": 94,
+      "category": "main",
+      "charged_s": 730.5285830420034,
+      "status": "finished"
+    },
+    {
+      "session_index": 95,
+      "category": "main",
+      "charged_s": 744.1976778749959,
+      "status": "finished"
+    },
+    {
+      "session_index": 96,
+      "category": "main",
+      "charged_s": 727.0272589579981,
+      "status": "finished"
+    },
+    {
+      "session_index": 97,
+      "category": "main",
+      "charged_s": 707.584136917023,
+      "status": "finished"
+    },
+    {
+      "session_index": 98,
+      "category": "main",
+      "charged_s": 699.4130361670104,
+      "status": "finished"
+    },
+    {
+      "session_index": 99,
+      "category": "main",
+      "charged_s": 742.2738540830032,
+      "status": "finished"
+    },
+    {
+      "session_index": 100,
+      "category": "main",
+      "charged_s": 738.6202733329847,
+      "status": "finished"
+    },
+    {
+      "session_index": 101,
+      "category": "main",
+      "charged_s": 730.2893816249853,
+      "status": "finished"
+    },
+    {
+      "session_index": 102,
+      "category": "main",
+      "charged_s": 758.0577486669936,
+      "status": "finished"
+    },
+    {
+      "session_index": 103,
+      "category": "main",
+      "charged_s": 704.0184659170045,
+      "status": "finished"
+    },
+    {
+      "session_index": 104,
+      "category": "main",
+      "charged_s": 705.1106005420152,
+      "status": "finished"
+    },
+    {
+      "session_index": 105,
+      "category": "main",
+      "charged_s": 723.8335824160022,
+      "status": "finished"
+    },
+    {
+      "session_index": 106,
+      "category": "main",
+      "charged_s": 727.1520567090192,
+      "status": "finished"
+    },
+    {
+      "session_index": 107,
+      "category": "main",
+      "charged_s": 725.4069096670137,
+      "status": "finished"
+    },
+    {
+      "session_index": 108,
+      "category": "main",
+      "charged_s": 729.4302930829872,
+      "status": "finished"
+    },
+    {
+      "session_index": 109,
+      "category": "main",
+      "charged_s": 714.8966239999863,
+      "status": "finished"
+    },
+    {
+      "session_index": 110,
+      "category": "main",
+      "charged_s": 741.0435685839911,
+      "status": "finished"
+    },
+    {
+      "session_index": 111,
+      "category": "main",
+      "charged_s": 702.6844027499901,
+      "status": "finished"
+    },
+    {
+      "session_index": 112,
+      "category": "main",
+      "charged_s": 712.5318987079954,
+      "status": "finished"
+    },
+    {
+      "session_index": 113,
+      "category": "main",
+      "charged_s": 703.4776225830137,
+      "status": "finished"
+    },
+    {
+      "session_index": 114,
+      "category": "main",
+      "charged_s": 723.0910778749967,
+      "status": "finished"
+    },
+    {
+      "session_index": 115,
+      "category": "main",
+      "charged_s": 712.8635316250147,
+      "status": "finished"
+    },
+    {
+      "session_index": 116,
+      "category": "main",
+      "charged_s": 715.8071527080028,
+      "status": "finished"
+    },
+    {
+      "session_index": 117,
+      "category": "main",
+      "charged_s": 758.9986155419901,
+      "status": "finished"
+    },
+    {
+      "session_index": 118,
+      "category": "main",
+      "charged_s": 702.2301726249862,
+      "status": "finished"
+    },
+    {
+      "session_index": 119,
+      "category": "main",
+      "charged_s": 709.1703654169978,
+      "status": "finished"
+    },
+    {
+      "session_index": 120,
+      "category": "main",
+      "charged_s": 708.997330208018,
+      "status": "finished"
+    },
+    {
+      "session_index": 121,
+      "category": "main",
+      "charged_s": 698.2347629999858,
+      "status": "finished"
+    },
+    {
+      "session_index": 122,
+      "category": "main",
+      "charged_s": 711.7770827089844,
+      "status": "finished"
+    },
+    {
+      "session_index": 123,
+      "category": "main",
+      "charged_s": 742.0502761670214,
+      "status": "finished"
+    },
+    {
+      "session_index": 124,
+      "category": "main",
+      "charged_s": 717.9432364589884,
+      "status": "finished"
+    },
+    {
+      "session_index": 125,
+      "category": "main",
+      "charged_s": 720.8059908750001,
+      "status": "finished"
+    },
+    {
+      "session_index": 126,
+      "category": "main",
+      "charged_s": 718.5990745000017,
+      "status": "finished"
+    },
+    {
+      "session_index": 127,
+      "category": "main",
+      "charged_s": 743.3932087499998,
+      "status": "finished"
+    },
+    {
+      "session_index": 128,
+      "category": "main",
+      "charged_s": 720.0740362079814,
+      "status": "finished"
+    },
+    {
+      "session_index": 129,
+      "category": "main",
+      "charged_s": 736.9480818750162,
+      "status": "finished"
+    },
+    {
+      "session_index": 130,
+      "category": "main",
+      "charged_s": 716.4010224160156,
+      "status": "finished"
+    },
+    {
+      "session_index": 131,
+      "category": "main",
+      "charged_s": 727.5790027090115,
+      "status": "finished"
+    },
+    {
+      "session_index": 132,
+      "category": "main",
+      "charged_s": 737.8516800000216,
+      "status": "finished"
+    },
+    {
+      "session_index": 133,
+      "category": "main",
+      "charged_s": 722.2236294999893,
+      "status": "finished"
+    },
+    {
+      "session_index": 134,
+      "category": "main",
+      "charged_s": 729.3966828749981,
+      "status": "finished"
+    },
+    {
+      "session_index": 135,
+      "category": "main",
+      "charged_s": 706.2125755829911,
+      "status": "finished"
+    },
+    {
+      "session_index": 136,
+      "category": "main",
+      "charged_s": 696.9163375000062,
+      "status": "finished"
+    },
+    {
+      "session_index": 137,
+      "category": "main",
+      "charged_s": 704.957212209003,
+      "status": "finished"
+    },
+    {
+      "session_index": 138,
+      "category": "main",
+      "charged_s": 721.3886695410183,
+      "status": "finished"
+    },
+    {
+      "session_index": 139,
+      "category": "main",
+      "charged_s": 741.1529887920187,
+      "status": "finished"
+    },
+    {
+      "session_index": 140,
+      "category": "main",
+      "charged_s": 720.2741551669897,
+      "status": "finished"
+    },
+    {
+      "session_index": 141,
+      "category": "main",
+      "charged_s": 699.9892751669977,
+      "status": "finished"
+    },
+    {
+      "session_index": 142,
+      "category": "main",
+      "charged_s": 709.5007781249878,
+      "status": "finished"
+    },
+    {
+      "session_index": 143,
+      "category": "main",
+      "charged_s": 694.9082380830077,
+      "status": "finished"
+    },
+    {
+      "session_index": 144,
+      "category": "main",
+      "charged_s": 702.0016393749975,
+      "status": "finished"
+    },
+    {
+      "session_index": 145,
+      "category": "main",
+      "charged_s": 718.4351761669968,
+      "status": "finished"
+    },
+    {
+      "session_index": 146,
+      "category": "main",
+      "charged_s": 717.5447173750144,
+      "status": "finished"
+    },
+    {
+      "session_index": 147,
+      "category": "main",
+      "charged_s": 699.1766207919864,
+      "status": "finished"
+    },
+    {
+      "session_index": 148,
+      "category": "main",
+      "charged_s": 750.779294625012,
+      "status": "finished"
+    },
+    {
+      "session_index": 149,
+      "category": "main",
+      "charged_s": 734.0560266659886,
+      "status": "finished"
+    },
+    {
+      "session_index": 150,
+      "category": "main",
+      "charged_s": 721.3103725419787,
+      "status": "finished"
+    },
+    {
+      "session_index": 151,
+      "category": "main",
+      "charged_s": 715.3353037500056,
+      "status": "finished"
+    },
+    {
+      "session_index": 152,
+      "category": "main",
+      "charged_s": 695.3777724999818,
+      "status": "finished"
+    },
+    {
+      "session_index": 153,
+      "category": "main",
+      "charged_s": 718.9574007500196,
+      "status": "finished"
+    },
+    {
+      "session_index": 154,
+      "category": "main",
+      "charged_s": 712.9293838750164,
+      "status": "finished"
+    },
+    {
+      "session_index": 155,
+      "category": "main",
+      "charged_s": 696.2201252910018,
+      "status": "finished"
+    },
+    {
+      "session_index": 156,
+      "category": "main",
+      "charged_s": 741.3529453750234,
+      "status": "finished"
+    },
+    {
+      "session_index": 157,
+      "category": "main",
+      "charged_s": 741.9023498749884,
+      "status": "finished"
+    },
+    {
+      "session_index": 158,
+      "category": "main",
+      "charged_s": 716.520774167002,
+      "status": "finished"
+    },
+    {
+      "session_index": 159,
+      "category": "main",
+      "charged_s": 704.2437678340066,
+      "status": "finished"
+    },
+    {
+      "session_index": 160,
+      "category": "main",
+      "charged_s": 709.8113486250222,
+      "status": "finished"
+    },
+    {
+      "session_index": 161,
+      "category": "main",
+      "charged_s": 748.9071581250173,
+      "status": "finished"
+    },
+    {
+      "session_index": 162,
+      "category": "main",
+      "charged_s": 740.0859455830068,
+      "status": "finished"
+    },
+    {
+      "session_index": 163,
+      "category": "main",
+      "charged_s": 726.5143512499926,
+      "status": "finished"
+    },
+    {
+      "session_index": 164,
+      "category": "main",
+      "charged_s": 606.5443687500083,
+      "status": "finished"
+    },
+    {
+      "session_index": 165,
+      "category": "analysis",
+      "charged_s": 9.613684583018767,
+      "status": "finished"
+    },
+    {
+      "session_index": 166,
+      "category": "stability",
+      "charged_s": 1506.4420633340196,
+      "status": "finished"
+    },
+    {
+      "session_index": 167,
+      "category": "analysis",
+      "charged_s": 2.8450639590155333,
+      "status": "finished"
+    },
+    {
+      "session_index": 168,
+      "category": "analysis",
+      "charged_s": 0.2675954590085894,
+      "status": "finished"
+    },
+    {
+      "session_index": 169,
+      "category": "analysis",
+      "charged_s": 0.3481253329955507,
+      "status": "finished"
+    },
+    {
+      "session_index": 170,
+      "category": "analysis",
+      "charged_s": 2.458842707972508,
+      "status": "finished"
+    },
+    {
+      "session_index": 171,
+      "category": "analysis",
+      "charged_s": 2.3553437080117874,
+      "status": "finished"
+    },
+    {
+      "session_index": 172,
+      "category": "analysis",
+      "charged_s": 0.2756461249955464,
+      "status": "finished"
+    },
+    {
+      "session_index": 173,
+      "category": "contingency",
+      "charged_s": 1.958466749987565,
+      "status": "finished"
+    },
+    {
+      "session_index": 174,
+      "category": "contingency",
+      "charged_s": 1.8312293750059325,
+      "status": "finished"
+    },
+    {
+      "session_index": 175,
+      "category": "contingency",
+      "charged_s": 1.7986006250139326,
+      "status": "finished"
+    },
+    {
+      "session_index": 176,
+      "category": "contingency",
+      "charged_s": 0.4488088749931194,
+      "status": "finished"
+    },
+    {
+      "session_index": 177,
+      "category": "contingency",
+      "charged_s": 1.6390940830169711,
+      "status": "finished"
+    },
+    {
+      "session_index": 178,
+      "category": "contingency",
+      "charged_s": 0.5362615829799324,
+      "status": "finished"
+    },
+    {
+      "session_index": 179,
+      "category": "main",
+      "charged_s": 90.44200304098194,
+      "status": "finished"
+    },
+    {
+      "session_index": 180,
+      "category": "main",
+      "charged_s": 67.97844895900926,
+      "status": "finished"
+    },
+    {
+      "session_index": 181,
+      "category": "analysis",
+      "charged_s": 1.6822459590039216,
+      "status": "finished"
+    },
+    {
+      "session_index": 182,
+      "category": "main",
+      "charged_s": 744.1708738750021,
+      "status": "finished"
+    },
+    {
+      "session_index": 183,
+      "category": "main",
+      "charged_s": 716.6157734169974,
+      "status": "finished"
+    },
+    {
+      "session_index": 184,
+      "category": "main",
+      "charged_s": 717.0995882499847,
+      "status": "finished"
+    },
+    {
+      "session_index": 185,
+      "category": "main",
+      "charged_s": 708.9272904579993,
+      "status": "finished"
+    },
+    {
+      "session_index": 186,
+      "category": "main",
+      "charged_s": 747.6817544160003,
+      "status": "finished"
+    },
+    {
+      "session_index": 187,
+      "category": "main",
+      "charged_s": 738.5687436669832,
+      "status": "finished"
+    },
+    {
+      "session_index": 188,
+      "category": "main",
+      "charged_s": 704.2370346669923,
+      "status": "finished"
+    },
+    {
+      "session_index": 189,
+      "category": "main",
+      "charged_s": 704.4938076249964,
+      "status": "finished"
+    },
+    {
+      "session_index": 190,
+      "category": "main",
+      "charged_s": 725.9074282500078,
+      "status": "finished"
+    },
+    {
+      "session_index": 191,
+      "category": "main",
+      "charged_s": 721.8281637080072,
+      "status": "finished"
+    },
+    {
+      "session_index": 192,
+      "category": "main",
+      "charged_s": 717.9416267080233,
+      "status": "finished"
+    },
+    {
+      "session_index": 193,
+      "category": "main",
+      "charged_s": 733.8235953330004,
+      "status": "finished"
+    },
+    {
+      "session_index": 194,
+      "category": "main",
+      "charged_s": 737.2575411660073,
+      "status": "finished"
+    },
+    {
+      "session_index": 195,
+      "category": "main",
+      "charged_s": 710.0235477920214,
+      "status": "finished"
+    },
+    {
+      "session_index": 196,
+      "category": "main",
+      "charged_s": 725.5495270840183,
+      "status": "finished"
+    },
+    {
+      "session_index": 197,
+      "category": "main",
+      "charged_s": 764.299606790999,
+      "status": "finished"
+    },
+    {
+      "session_index": 198,
+      "category": "main",
+      "charged_s": 696.9955800419848,
+      "status": "finished"
+    },
+    {
+      "session_index": 199,
+      "category": "main",
+      "charged_s": 726.3574935829965,
+      "status": "finished"
+    },
+    {
+      "session_index": 200,
+      "category": "main",
+      "charged_s": 721.9273472499917,
+      "status": "finished"
+    },
+    {
+      "session_index": 201,
+      "category": "main",
+      "charged_s": 728.8857642920048,
+      "status": "finished"
+    },
+    {
+      "session_index": 202,
+      "category": "main",
+      "charged_s": 739.6150304159964,
+      "status": "finished"
+    },
+    {
+      "session_index": 203,
+      "category": "main",
+      "charged_s": 723.419650707976,
+      "status": "finished"
+    },
+    {
+      "session_index": 204,
+      "category": "main",
+      "charged_s": 697.5688012499886,
+      "status": "finished"
+    },
+    {
+      "session_index": 205,
+      "category": "main",
+      "charged_s": 743.3988986250188,
+      "status": "finished"
+    },
+    {
+      "session_index": 206,
+      "category": "main",
+      "charged_s": 710.2134396670153,
+      "status": "finished"
+    },
+    {
+      "session_index": 207,
+      "category": "main",
+      "charged_s": 714.278559458995,
+      "status": "finished"
+    },
+    {
+      "session_index": 208,
+      "category": "main",
+      "charged_s": 758.3514965839859,
+      "status": "finished"
+    },
+    {
+      "session_index": 209,
+      "category": "main",
+      "charged_s": 730.0381112089963,
+      "status": "finished"
+    },
+    {
+      "session_index": 210,
+      "category": "main",
+      "charged_s": 725.5306833749928,
+      "status": "finished"
+    },
+    {
+      "session_index": 211,
+      "category": "main",
+      "charged_s": 707.4979050420225,
+      "status": "finished"
+    },
+    {
+      "session_index": 212,
+      "category": "main",
+      "charged_s": 719.1995161669911,
+      "status": "finished"
+    },
+    {
+      "session_index": 213,
+      "category": "main",
+      "charged_s": 748.7851413750031,
+      "status": "finished"
+    },
+    {
+      "session_index": 214,
+      "category": "main",
+      "charged_s": 734.2884793340054,
+      "status": "finished"
+    },
+    {
+      "session_index": 215,
+      "category": "main",
+      "charged_s": 739.7562566669949,
+      "status": "finished"
+    },
+    {
+      "session_index": 216,
+      "category": "main",
+      "charged_s": 761.2255922079785,
+      "status": "finished"
+    },
+    {
+      "session_index": 217,
+      "category": "main",
+      "charged_s": 751.4201437500014,
+      "status": "finished"
+    },
+    {
+      "session_index": 218,
+      "category": "main",
+      "charged_s": 730.9164249580062,
+      "status": "finished"
+    },
+    {
+      "session_index": 219,
+      "category": "main",
+      "charged_s": 730.443696125003,
+      "status": "finished"
+    },
+    {
+      "session_index": 220,
+      "category": "main",
+      "charged_s": 749.4682006250077,
+      "status": "finished"
+    },
+    {
+      "session_index": 221,
+      "category": "main",
+      "charged_s": 468.9458138750051,
+      "status": "finished"
+    },
+    {
+      "session_index": 222,
+      "category": "analysis",
+      "charged_s": 3.5720452919777017,
+      "status": "finished"
+    },
+    {
+      "session_index": 223,
+      "category": "analysis",
+      "charged_s": 1.5739509580016602,
+      "status": "finished"
+    }
+  ],
+  "phase_boundaries": {
+    "before_main": 37,
+    "before_supplement_a": 173,
+    "through_supplement_verification": 224
+  }
+}

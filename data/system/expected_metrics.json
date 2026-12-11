@@ -1,0 +1,11 @@
+{
+  "supplement_answers": 1152,
+  "supplement_coordinator_hours": 8.060778774525842,
+  "supplement_answers_per_hour": 142.9142310220223,
+  "memory_records": 1152,
+  "cache_release_events": 1377,
+  "max_logged_worker_driver_before_gib": 11.742324829101562,
+  "max_logged_worker_driver_after_gib": 6.8237152099609375,
+  "charged_hours_through_supplement_verification": 46.037625790881435,
+  "scope": "Recorded coordinator wall time and sampled per-worker allocations; not whole-machine peak memory or a controlled speedup."
+}
